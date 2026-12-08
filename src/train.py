@@ -1,10 +1,10 @@
 
 import torch
-
+import os
 from transformers import AutoModelForCausalLM , AutoTokenizer
 from peft import LoraConfig
 from trl import SFTConfig, SFTTrainer
-
+import matplotlib.pyplot as plt
 
 
 def train_lora(
@@ -32,7 +32,8 @@ def train_lora(
     dtype=model_dtype
     )
     tokenizer=AutoTokenizer.from_pretrained(MODEL_ID)
-
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
     # TODO 2:
     # Create LoraConfig using:
     # r=8
@@ -91,7 +92,8 @@ def train_lora(
     )
     # TODO 5:
     # Print trainable parameter counts.
-    traianable_parameters=sum(p.numel() for p in trainer.model.parameters() if p.requires_grad)
+    trainable_parameters=sum(p.numel() for p in trainer.model.parameters() if p.requires_grad)
+    print(trainable_parameters)
     # TODO 6:
     # Execute trainer.train().
     trainer.train()
@@ -100,4 +102,44 @@ def train_lora(
     ADAPTER_DIR="./configs"
     trainer.save_model(ADAPTER_DIR)
     tokenizer.save_pretrained(ADAPTER_DIR)
-    return trainer
+    config_path = os.path.join(ADAPTER_DIR, "adapter_config.json")
+    return trainer , config_path
+
+def extract_training_logs(log_history):
+    train_steps=[]
+    train_losses=[]
+
+    eval_steps=[]
+    eval_losses=[]
+
+    for entry in log_history :
+        if "step" and "loss" in entry :
+            train_steps.append(log_history["step"])
+            train_losses.append(log_history["loss"])
+        if "step" and "eval_loss" in entry :
+            eval_steps.append(log_history["step"])
+            eval_losses.append(log_history["eval_loss"])
+    return{
+        "train_steps" : train_steps,
+        "train_losses":train_losses,
+        "eval_steps" :eval_steps,
+        "eval_losses":eval_losses
+    }
+
+def plot_training_curves(logs):
+    plt.figure(figsize=(8,5))
+    plt.plot(logs["train_steps"] , logs["train_losses"] , markers="o" , labels="Training loss")
+    plt.plot(logs["eval_steps"] , logs["eval_losses"] , markers="s" , labels="validation loss")
+    best_idx=min(range(len(logs["eval_losses"])),key=lambda i :logs["eval_losses"][i])
+    best_step=logs["eval_steps"][best_idx]
+    best_loss=logs["eval_losses"][best_idx]
+    plt.axvline(x=best_loss,  color="#2ca02c",
+            linestyle="--",
+            alpha=0.8,
+            label=f"Lowest Eval Loss ({best_loss:.4f} @ Step {best_step})")
+    plt.xlabel("steps")
+    plt.ylabel("loss")
+    plt.title("training vs validation loss per step")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
