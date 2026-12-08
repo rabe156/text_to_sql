@@ -69,7 +69,7 @@ def generate_sql(model, tokenizer, prompt):
     return generated_sql
 
 
-def evaluate_baseline(
+def evaluate_model(
     model,
     tokenizer,
     dataset,
@@ -114,3 +114,43 @@ def calculate_metrics(results):
         "exact_match_accuracy": exact_accuracy,
         "sql_validity_rate": sql_validity
     }
+
+
+def compare_models(
+    baseline_results,
+    finetuned_results
+):
+
+    if len(baseline_results) !=  len(finetuned_results) : 
+        raise ValueError("results must have the same lengths")
+
+    baseline_metrics=calculate_metrics(baseline_results)
+    finetuned_metrics=calculate_metrics(finetuned_results)
+
+    # TODO 4:
+    # Calculate exact-match improvement
+    # in percentage points.
+    improvement=(finetuned_metrics["exact_match_accuracy"]-baseline_metrics["exact_match_accuracy"])*100
+    # TODO 5:
+    # Identify examples where:
+    # - Both models were correct
+    # - Only baseline was correct
+    # - Only fine-tuned was correct
+    # - Both were incorrect
+    both_correct=[]
+    only_baseline=[]
+    only_finetuned=[]
+    both_incorrect=[]
+    for (b,f) in (zip(baseline_results,finetuned_results)):
+        b_ok=b["exact_match"]
+        f_ok=f["exact_match"]
+        if b_ok and f_ok :
+            both_correct.append([b["reference"] ,b["prediction"] , f["prediction"]])
+        if b_ok and not f_ok :
+            only_baseline.append([b["reference"] , b["prediction"] , f["prediction"]])
+        if not b_ok and f_ok :
+            only_finetuned.append([f["reference"] , b["prediction"] , f["prediction"]])
+        if not b_ok and not f_ok :
+            both_incorrect.append([b["reference"] , b["prediction"] , f["prediction"]])
+    comparison={"total" : len(baseline_results),"exact_match_improvement":improvement , "both_correct":both_correct , "only_baseline" : only_baseline , "only_finetuned" : only_finetuned , "both_incorrect" : both_incorrect}
+    return comparison
