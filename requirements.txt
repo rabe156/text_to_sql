@@ -1,0 +1,16 @@
+# Proposed dependency set; exact versions from the successful Kaggle run
+# were not supplied. See README.md for how to capture them.
+# Install a CUDA-enabled PyTorch build appropriate for your machine.
+# On Kaggle, keep the preinstalled CUDA-enabled PyTorch.
+torch
+transformers==4.57.3
+trl==0.24.0
+peft==0.18.0
+datasets
+accelerate
+sqlglot
+numpy
+matplotlib
+safetensors
+# For running notebooks locally (not needed on Kaggle):
+jupyter
