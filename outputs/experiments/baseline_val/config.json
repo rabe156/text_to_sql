@@ -1,0 +1,8 @@
+{
+  "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "method": "base",
+  "seed": 42,
+  "evaluation_split": "validation",
+  "max_new_tokens": 256,
+  "do_sample": false
+}

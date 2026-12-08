@@ -1,0 +1,902 @@
+[
+  {
+    "prediction": "SELECT COUNT(*) FROM vaccination_centers UNION SELECT COUNT(*) FROM testing_sites",
+    "reference": "SELECT COUNT(*) FROM vaccination_centers UNION SELECT COUNT(*) FROM testing_sites;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT operation_name, budget \nFROM military_operations \nWHERE region = 'Americas' \nORDER BY budget DESC;\n```",
+    "reference": "SELECT * FROM military_operations WHERE region = 'Americas' ORDER BY budget DESC;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(amount) FROM RD_expenditures WHERE region = 'EU'",
+    "reference": "SELECT region, MAX(amount) as max_expenditure FROM RD_expenditures WHERE region = 'EU';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM CommunityHealthWorkers WHERE MentalHealthParity = FALSE",
+    "reference": "SELECT COUNT(*) FROM CommunityHealthWorkers WHERE MentalHealthParity = FALSE;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT mission_name, launch_date, mission_status \nFROM space_missions \nWHERE launch_date < '1990-01-01';\n```",
+    "reference": "SELECT mission_name, launch_date, mission_status FROM space_missions WHERE launch_date < '1990-01-01';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the minimum and maximum scores of players from the United Kingdom, you can use the following SQL query:\n\n```sql\nSELECT MIN(Score) AS MinScore, MAX(Score) AS MaxScore\nFROM Players\nWHERE Country = 'UK';\n```\n\nThis query selects the minimum (`MIN`) and maximum (`MAX`) values of the `Score` column from the `Players` table where the `Country` is 'UK'. The result will give you the lowest and highest scores for players from the UK.",
+    "reference": "SELECT MIN(Score), MAX(Score) FROM Players WHERE Country = 'UK';",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT s.name, m.medical_condition\nFROM Spacecraft s\nLEFT JOIN Medical_Data m ON s.id = m.astronaut_id\nWHERE s.launch_date IS NULL;\n```",
+    "reference": "SELECT s.name, m.medical_condition FROM Spacecraft s LEFT JOIN Medical_Data m ON s.id = m.astronaut_id WHERE s.launch_date > CURDATE();",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the total number of peacekeeping operations led by women in the last 5 years, you can use the following SQL query:\n\n```sql\nSELECT COUNT(*) AS total_operations\nFROM peacekeeping_ops\nWHERE leader LIKE '%Women%' AND start_date >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR);\n```\n\nThis query selects the count of all rows from the `peacekeeping_ops` table where the `leader` column contains the word \"Women\" and the `start_date` is within the last 5 years. The `LIKE` operator with a wildcard `%` allows for partial matches, and `CURDATE()` returns the current date, while `DATE_SUB(CURDATE(), INTERVAL 5 YEAR)` calculates the date 5 years ago from today.",
+    "reference": "SELECT COUNT(*) as total_women_led_ops FROM peacekeeping_ops WHERE leader LIKE 'Captain%' OR leader LIKE 'Major%' OR leader LIKE 'Colonel%' OR leader LIKE 'General%' OR leader LIKE 'Lieutenant%' AND start_date >= DATEADD(year, -5, GETDATE());",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To calculate the percentage of ticket sales per genre in the `music_festival_sales` table, you can use the following SQL query:\n\n```sql\nSELECT \n    genre,\n    SUM(price) AS total_sales,\n    COUNT(*) AS number_of_tickets,\n    CAST(SUM(price) * 100 / NULLIF(COUNT(*), 0) AS DECIMAL(5, 2)) AS percentage_sold\nFROM \n    music_festival_sales\nGROUP BY \n    genre;\n```\n\nThis query performs the following steps:\n1. It groups the data by the `genre` column.\n2. For each group, it calculates the sum of the `price` column to get the total sales for that genre.\n3. It counts the number of rows in each group using `COUNT(*)`.\n4. It calculates the percentage sold by dividing the total sales by the number of tickets and multiplying by 100. The `NULLIF` function is used to handle cases where there might be no tickets sold (`COUNT(*) = 0`).\n5. Finally, it formats the result as a decimal with two decimal places.\n\nThis will give you a clear overview of how much of each genre was sold at the festival.",
+    "reference": "SELECT genre, ROUND(100 * SUM(price)/(SELECT SUM(price) FROM music_festival_sales), 2) as percentage_of_sales FROM music_festival_sales GROUP BY genre;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT SUM(initiatives) \nFROM community_policing \nWHERE city = 'New York' AND YEAR = 2022;\n```",
+    "reference": "SELECT SUM(initiatives) FROM community_policing WHERE city = 'New York' AND year = 2022;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT AVG(weight) AS avg_weight\nFROM cargo\nWHERE port_name = 'Vancouver' AND quarter = 2;\n```",
+    "reference": "SELECT AVG(c.weight) as avg_weight, p.port_name, p.quarter FROM cargo c INNER JOIN port p ON c.port_id = p.id WHERE p.quarter = 2 AND YEAR(c.handling_date) = 2018 GROUP BY p.port_name, p.quarter;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nINSERT INTO teams (league) VALUES ('New League');\n```",
+    "reference": "ALTER TABLE teams ADD league VARCHAR(50);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nINSERT INTO rescue_center_animals (animal_id, animal_name, region) VALUES (1, 'Kiwi', 'New Zealand Islands');\n```",
+    "reference": "INSERT INTO rescue_center_animals (animal_id, animal_name, region) VALUES (3, 'Kiwi', 'New Zealand Islands');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT metric_name FROM health_equity_metrics WHERE city = 'Seattle' AND community = 'Asian';",
+    "reference": "SELECT metric_name FROM health_equity_metrics WHERE city = 'Seattle' AND community = 'Asian';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) AS total_initiatives, \n       SUM(CASE WHEN category = 'Transportation' THEN 1 ELSE 0 END) AS transportation_count,\n       SUM(CASE WHEN category = 'Energy Efficiency' THEN 1 ELSE 0 END) AS energy_efficiency_count\nFROM smart_city_initiatives\nWHERE region = 'SA'\nORDER BY category ASC;\n```",
+    "reference": "SELECT category AS initiative, COUNT(*) AS num_initiatives FROM smart_city_initiatives WHERE region = 'SA' AND category IN ('Transportation', 'Energy Efficiency') GROUP BY initiative ORDER BY initiative;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find out how many volunteers have signed up for each program, you can use the following SQL query:\n\n```sql\nSELECT V.Name AS VolunteerName, P.ProgramName, COUNT(V.VolunteerID) AS NumberOfVolunteers\nFROM Volunteers V\nJOIN VolunteerPrograms VP ON V.VolunteerID = VP.VolunteerID\nJOIN Programs P ON VP.ProgramID = P.ProgramID\nGROUP BY V.Name, P.ProgramName;\n```\n\nThis query joins three tables: `Volunteers`, `VolunteerPrograms`, and `Programs`. It then groups the results by the volunteer's name and the program's name, counting the number of volunteers in each group. The result will show the name of each volunteer, the name of the program they signed up for, and the total number of volunteers who signed up for that program.",
+    "reference": "SELECT Programs.ProgramName, COUNT(VolunteerPrograms.VolunteerID) FROM VolunteerPrograms INNER JOIN Volunteers ON VolunteerPrograms.VolunteerID = Volunteers.VolunteerID INNER JOIN Programs ON VolunteerPrograms.ProgramID = Programs.ProgramID GROUP BY Programs.ProgramName;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT species, SUM(animal_count) AS total_animals FROM AnimalPopulation GROUP BY species",
+    "reference": "SELECT species, COUNT(*) as animal_count FROM AnimalPopulation GROUP BY species;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find out how many restorative justice programs were launched in each year, you can use the following SQL query:\n\n```sql\nSELECT YEAR(launch_date) AS launch_year, COUNT(*) AS num_restorative_programs\nFROM justice_programs\nWHERE program_type = 'Restorative Justice'\nGROUP BY YEAR(launch_date);\n```\n\nThis query selects the year from the `launch_date` column and counts the number of rows for each year where the `program_type` is 'Restorative Justice'. The result will show the count of restorative justice programs launched each year.",
+    "reference": "SELECT EXTRACT(YEAR FROM launch_date) as year, COUNT(*) as num_programs FROM justice_programs WHERE program_type = 'Restorative Justice' GROUP BY year;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT SUM(CASE WHEN Province IN ('QC', 'ON') THEN 1 ELSE 0 END) AS TotalCases\nFROM MentalHealthParity;\n```",
+    "reference": "SELECT COUNT(*) FROM MentalHealthParity WHERE Province IN ('QC', 'ON');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the average CO2 emission rate of passenger vehicles in Mexico and Argentina, you can use the following SQL query:\n\n```sql\nSELECT AVG(rate) AS average_rate\nFROM co2_emission_rate\nWHERE country IN ('Mexico', 'Argentina');\n```\n\nThis query calculates the average (`AVG`) of the `rate` column from the `co2_emission_rate` table where the `country` is either 'Mexico' or 'Argentina'. The result will be stored in a new column named `average_rate`.",
+    "reference": "SELECT AVG(rate) FROM co2_emission_rate WHERE country IN ('Mexico', 'Argentina') GROUP BY country;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To determine the production site in Canada with the second lowest safety score, you can use the following SQL query:\n\n```sql\nSELECT site_name\nFROM canadian_sites\nWHERE country = 'Canada'\nORDER BY safety_score ASC\nLIMIT 1 OFFSET 1;\n```\n\nThis query works as follows:\n- `WHERE country = 'Canada'` filters the rows to include only those from Canada.\n- `ORDER BY safety_score ASC` sorts the remaining rows by safety score in ascending order.\n- `LIMIT 1 OFFSET 1` selects the second row from the sorted list, which corresponds to the site with the second lowest safety score.\n\nThe result will be the name of the production site in Canada with the second lowest safety score.",
+    "reference": "SELECT site_name, safety_score, NTILE(4) OVER (PARTITION BY country ORDER BY safety_score) as quartile FROM canadian_sites WHERE country = 'Canada' AND safety_score = (SELECT MIN(safety_score) FROM canadian_sites WHERE country = 'Canada' AND safety_score != (SELECT MIN(safety_score) FROM canadian_sites WHERE country = 'Canada'));",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT country, SUM(quantity) AS total_quantity\nFROM production\nWHERE crop = 'wheat'\nGROUP BY country\nORDER BY total_quantity DESC\nLIMIT 3;\n```",
+    "reference": "SELECT country, SUM(quantity) as total_production FROM production WHERE crop = 'wheat' GROUP BY country ORDER BY total_production DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT SUM(dissolved_oxygen) AS total_dissolved_oxygen\nFROM oceanic_farms\nWHERE country = (SELECT country FROM country_oceans WHERE ocean = 'Indian Ocean');\n```",
+    "reference": "SELECT SUM(dissolved_oxygen) FROM oceanic_farms OF JOIN country_oceans CO ON OF.country = CO.country WHERE CO.ocean = 'Indian Ocean';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT Standard, Description, Year FROM DesignStandards WHERE Standard IN ('AASHTO', 'ASCE');",
+    "reference": "SELECT Standard, Description FROM DesignStandards WHERE Year IN (2010, 2015);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(impact) FROM social_tech WHERE technology = 'Machine Learning'",
+    "reference": "SELECT technology, AVG(impact) as avg_impact FROM social_tech WHERE description LIKE '%Machine Learning%' GROUP BY technology;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To solve this problem, we need to perform two main operations:\n\n1. Identify customers who joined in the last month.\n2. Calculate the total data usage of these customers in their joining month.\n\nHere's a step-by-step approach to achieve this using SQL:\n\n1. **Identify Customers Who Joined in the Last Month:**\n   - Use the `DATE_SUB` function to subtract one month from the current date.\n   - Use the `JOIN` clause to combine the `customers` table with itself on the `join_date` column.\n   - Filter the results to include only those where the difference between the current date and the `join_date` is less than or equal to 30 days.\n\n2. **Calculate the Total Data Usage:**\n   - Use the `SUM` function to calculate the total data usage for the identified customers.\n   - Convert the data usage from bytes to gigabytes by dividing by 1,000,000,000.\n\nHere's the SQL query to accomplish this:\n\n```sql\nSELECT \n    COUNT(c.customer_id) AS num_customers,\n    SUM(c.data_usage / 1000000000) AS total_data_usage_gb\nFROM \n    customers c\nJOIN",
+    "reference": "SELECT COUNT(*) as new_customers, SUM(data_usage)/1024/1024/1024 as total_data_usage_gb FROM customers WHERE join_date >= DATEADD(month, -1, GETDATE());",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the total amount donated by individual donors from the United States in 2021, you can use the following SQL query:\n\n```sql\nSELECT SUM(AmountDonated) AS TotalDonation\nFROM Donors\nWHERE Country = 'USA' AND YEAR(DonationDate) = 2021;\n```\n\nThis query selects the sum of `AmountDonated` from the `Donors` table where the `Country` is 'USA' and the `Year` of the `DonationDate` is 2021. The result will be the total amount donated by these donors.",
+    "reference": "SELECT SUM(AmountDonated) FROM Donors WHERE Country = 'USA' AND YEAR(DonationDate) = 2021;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nCREATE TABLE ethical_ai_research (\n    id INT PRIMARY KEY,\n    title VARCHAR(255),\n    abstract TEXT,\n    author_name VARCHAR(255),\n    author_affiliation VARCHAR(255),\n    publication_date DATETIME\n);\n```",
+    "reference": "CREATE TABLE ethical_ai_research (id INT PRIMARY KEY, title VARCHAR(255), abstract TEXT, author_name VARCHAR(255), author_affiliation VARCHAR(255), publication_date DATETIME);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(budget) FROM climate_adaptation WHERE location = 'South America'",
+    "reference": "SELECT SUM(budget) FROM climate_adaptation WHERE location = 'South America';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(area_size) FROM marine_protected_areas WHERE region = 'Indian'",
+    "reference": "SELECT MAX(area_size) FROM marine_protected_areas WHERE region = 'Indian';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the total number of hours of open pedagogy resources available in each language, you can use the following SQL query:\n\n```sql\nSELECT l.language_name, SUM(r.num_hours) AS total_hours\nFROM language l\nJOIN resources r ON l.language_id = r.language_id\nWHERE r.resource_id IN (\n    SELECT resource_id\n    FROM resources\n    WHERE language_id IN (1, 2, 3, 4)\n    AND num_hours > 0\n)\nGROUP BY l.language_name;\n```\n\nThis query joins the `language` table with the `resources` table on the `language_id` column. It then filters the resources to include only those from languages 1, 2, 3, and 4 that have a positive number of hours. The `SUM` function calculates the total number of hours for each language. Finally, it groups the results by language name using the `GROUP BY` clause.",
+    "reference": "SELECT language_name, SUM(num_hours) FROM resources INNER JOIN language ON resources.language_id = language.language_id GROUP BY language_name;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find out how many claims were processed in each month for a specific year, you can use the following SQL query:\n\n```sql\nSELECT \n    EXTRACT(MONTH FROM Claim_Date) AS Month,\n    COUNT(*) AS Number_of_Claims\nFROM \n    Claims\nWHERE \n    YEAR(Claim_Date) = 2022\nGROUP BY \n    MONTH;\n```\n\nThis query will return a result set with two columns: `Month` and `Number_of_Claims`. The `EXTRACT(MONTH FROM Claim_Date)` function extracts the month from the `Claim_Date` column, and the `COUNT(*)` function counts the number of rows for each month. The `WHERE` clause filters the results to include only those claims that occurred in the year 2022. Finally, the `GROUP BY` clause groups the results by month.",
+    "reference": "SELECT EXTRACT(MONTH FROM Claim_Date) AS Month, COUNT(*) FROM Claims WHERE EXTRACT(YEAR FROM Claim_Date) = 2022 GROUP BY Month;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT DISTINCT organization FROM marine_conservation_funding WHERE funding_source = 'Grants' AND date LIKE '2022%'",
+    "reference": "SELECT DISTINCT organization FROM marine_conservation_funding WHERE location = 'Mediterranean Sea' AND date BETWEEN '2022-01-01' AND '2022-12-31';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM hotels WHERE city = 'Tokyo' AND ai_chatbot = TRUE;",
+    "reference": "SELECT city, COUNT(*) as num_hotels FROM hotels WHERE city = 'Tokyo' AND ai_chatbot = TRUE GROUP BY city;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT Species, AVG(WaterTemp) AS AverageWaterTemp\nFROM FarmTemperature\nWHERE Region = 'Americas'\nGROUP BY Species;\n```",
+    "reference": "SELECT Species, AVG(WaterTemp) as AvgWaterTemp FROM FarmTemperature WHERE Region = 'Americas' GROUP BY Species;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM wastewater_treatment_plants WHERE country = 'Canada'",
+    "reference": "SELECT COUNT(*) FROM wastewater_treatment_plants WHERE country = 'Canada';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(Age) FROM Patients WHERE Disease = 'Malaria' AND Country = 'Brazil';",
+    "reference": "SELECT MIN(Age) FROM Patients WHERE Disease = 'Malaria' AND Country = 'Brazil';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT location FROM water_conservation ORDER BY water_savings DESC LIMIT 1",
+    "reference": "SELECT location, MAX(water_savings) FROM water_conservation GROUP BY location;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM marine_life WHERE region = 'Arctic'",
+    "reference": "SELECT COUNT(*) FROM marine_life WHERE region = 'Arctic';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) FROM africa_events WHERE event_type = 'Sustainable Fashion' AND event_year = 2022;\n```",
+    "reference": "SELECT COUNT(*) FROM africa_events WHERE event_type = 'Sustainable Fashion' AND event_year = 2022;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To update the gender of multiple players in the `Players` table, you can use the `UPDATE` statement with a `WHERE` clause to specify which rows should be updated. Here's how you can do it:\n\n```sql\nUPDATE Players\nSET Gender = 'Female'\nWHERE PlayerID IN (1, 2);\n```\n\nThis query will change the gender of players with `PlayerID` 1 and 2 to 'Female'.",
+    "reference": "UPDATE Players SET Gender = 'Non-binary' WHERE PlayerID IN (1, 3);",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the production trend of Erbium and Ytterbium from 2019 to 2021, you can use the following SQL query:\n\n```sql\nSELECT year, element, quantity\nFROM production\nWHERE year BETWEEN 2019 AND 2021;\n```\n\nThis query will return a table with the years, elements, and quantities of Erbium and Ytterbium produced between 2019 and 2021.",
+    "reference": "SELECT year, element, SUM(quantity) FROM production GROUP BY year, element;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the average transaction amount for each customer-region pair, you can use the following SQL query:\n\n```sql\nSELECT \n    T.customer_id,\n    T.region,\n    AVG(T.amount) AS avg_amount\nFROM \n    Transactions T\nGROUP BY \n    T.customer_id, T.region;\n```\n\nThis query groups the transactions by `customer_id` and `region`, then calculates the average of the `amount` column for each group. The result will show the average transaction amount for each unique combination of customer ID and region.",
+    "reference": "SELECT customer_id, region, AVG(amount) as avg_amount FROM Transactions GROUP BY customer_id, region;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To calculate the percentage of completed economic diversification projects in each region, you can use the following SQL query:\n\n```sql\nSELECT \n    R.Region,\n    CAST(COUNT(CASE WHEN D.CompletionStatus = 'Completed' THEN 1 END) AS DECIMAL(5, 2)) * 100 / COUNT(DISTINCT D.ProjectID) AS PercentageCompleted\nFROM \n    EconomicDiversification D\nJOIN \n    Regions R ON D.Region = R.Region\nGROUP BY \n    R.Region;\n```\n\nThis query works as follows:\n\n1. **Joining Tables**: It joins the `EconomicDiversification` table with the `Regions` table on the `Region` column to get the region information.\n\n2. **Counting Completed Projects**: It counts the number of projects that have a completion status of 'Completed'.\n\n3. **Calculating Percentage**: It calculates the percentage by dividing the count of completed projects by the total number of distinct project IDs and multiplying by 100.\n\n4. **Grouping Results**: It groups the results by region to get the percentage for each region separately.\n\nThe result will show the percentage of completed economic diversification projects in each region.",
+    "reference": "SELECT Region, COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (PARTITION BY NULL) AS Percentage FROM EconomicDiversification WHERE CompletionStatus = 'Completed' GROUP BY Region;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT * FROM DefenseContracts WHERE country = 'China' AND YEAR = 2022;",
+    "reference": "SELECT contract FROM DefenseContracts WHERE year = 2022 AND country = 'China';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the total aid amount provided by each aid agency, you can use the following SQL query:\n\n```sql\nSELECT a.name AS AgencyName, SUM(ad.aid_amount) AS TotalAidAmount\nFROM Aid_Agency a\nJOIN Aid_Distribution ad ON a.id = ad.aid_agency_id\nGROUP BY a.name;\n```\n\nThis query joins the `Aid_Agency` table with the `Aid_Distribution` table on the `aid_agency_id` field to link each aid distribution to its corresponding aid agency. It then groups the results by the agency's name and calculates the sum of the aid amounts for each group using the `SUM()` function. The result will show the name of each aid agency along with the total amount of aid they have distributed.",
+    "reference": "SELECT a.name as agency_name, SUM(ad.aid_amount) as total_aid FROM Aid_Agency a JOIN Aid_Distribution ad ON a.id = ad.aid_agency_id GROUP BY a.name;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) FROM vessels WHERE region IN ('Atlantic', 'Arctic');\n```",
+    "reference": "SELECT COUNT(*) FROM vessels WHERE region IN ('Atlantic', 'Arctic')",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(age) FROM young_forest;",
+    "reference": "SELECT AVG(age) FROM young_forest;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(fans) FROM games WHERE division = 'South'",
+    "reference": "SELECT SUM(fans) FROM games WHERE division = 'South';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(Metric_Value) FROM Threat_Intel WHERE LOCATION = 'Africa'",
+    "reference": "SELECT MAX(Metric_Value) FROM Threat_Intel WHERE Location LIKE '%Africa%';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT garments.*, suppliers.country\nFROM garments\nLEFT JOIN suppliers ON garments.country = suppliers.country;\n```",
+    "reference": "CREATE VIEW garments AS",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nDELETE FROM smart_city_projects WHERE country = 'Canada' AND completion_year < 2015;\n```",
+    "reference": "DELETE FROM smart_city_projects WHERE country = 'Canada' AND completion_year < 2015;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nINSERT INTO habitats (id, habitat_type)\nVALUES (4, 'Mountains')\nON DUPLICATE KEY UPDATE habitat_type = 'Mountains';\n\nINSERT INTO animals (id, animal_name, habitat_id)\nVALUES (5, 'Puma', 4)\nON DUPLICATE KEY UPDATE habitat_id = 4;\n```",
+    "reference": "INSERT INTO habitats (id, habitat_type) VALUES (4, 'Mountains') ON CONFLICT (id) DO NOTHING; INSERT INTO animals (id, animal_name, habitat_id) VALUES (5, 'Puma', 4) ON CONFLICT (id) DO UPDATE SET animal_name = EXCLUDED.animal_name;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the total quantity of size XL and XXL products, you can use the following SQL query:\n\n```sql\nSELECT SUM(quantity) AS total_quantity\nFROM Sizes\nWHERE size IN ('XL', 'XXL');\n```\n\nThis query selects the sum of the `quantity` column from the `Sizes` table where the `size` is either 'XL' or 'XXL'. The result will be the total quantity of these two sizes combined.",
+    "reference": "SELECT size, SUM(quantity) FROM Sizes WHERE size IN ('XL', 'XXL') GROUP BY size;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT \n    TotalCapacity,\n    (UsedCapacity * 100 / TotalCapacity) AS PercentageUsed\nFROM \n    LandfillCapacity\nWHERE \n    Country = 'United States';\n```",
+    "reference": "SELECT Country, UsedCapacity * 100.0 / TotalCapacity AS PercentageUsed FROM LandfillCapacity WHERE Country = 'United States';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the number of organic farms in each region, you can use a combination of `GROUP BY` and `COUNT` functions in SQL. Here's how you can do it:\n\n```sql\nSELECT \n    FR.Region,\n    COUNT(FR.FarmID) AS OrganicFarmsCount\nFROM \n    FarmRegion FR\nJOIN \n    Farm f ON FR.FarmID = f.FarmID\nWHERE \n    f.IsOrganic = TRUE\nGROUP BY \n    FR.Region;\n```\n\nThis query works as follows:\n- It joins the `FarmRegion` table with the `Farm` table on the `FarmID` column to get the farm details.\n- The `WHERE` clause filters the rows where the `IsOrganic` field is set to `TRUE`, indicating that these are organic farms.\n- The `GROUP BY` clause groups the results by the `Region` column.\n- Finally, the `COUNT` function counts the number of `FarmID`s for each group, which gives the number of organic farms in each region.\n\nThe result will be a list of regions along with the count of organic farms in each region.",
+    "reference": "SELECT f.Region, COUNT(f.FarmID) FROM OrganicFarm f INNER JOIN FarmRegion r ON f.FarmID = r.FarmID GROUP BY f.Region;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the maximum depth reached by any marine species in the Atlantic basin, you can use the following SQL query:\n\n```sql\nSELECT MAX(depth) AS max_depth\nFROM marine_species_depths\nWHERE basin = 'Atlantic';\n```\n\nThis query selects the maximum value of the `depth` column from the `marine_species_depths` table where the `basin` is 'Atlantic'. The result will be a single row with a column named `max_depth` containing the maximum depth found in the Atlantic basin.",
+    "reference": "SELECT MAX(depth) as max_depth  FROM marine_species_depths  WHERE basin = 'Atlantic';",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT student_id, SUM(learning_hours) AS total_hours\nFROM lifetime_learning\nGROUP BY student_id;",
+    "reference": "SELECT student_id, SUM(learning_hours) as total_learning_hours FROM lifetime_learning GROUP BY student_id;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM virtual_tours WHERE location = 'Rio de Janeiro' AND has_virtual_tour = TRUE;",
+    "reference": "SELECT COUNT(*) FROM virtual_tours WHERE location = 'Rio de Janeiro' AND has_virtual_tour = true;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find which athlete has the lowest wellbeing score on each team, you can use a subquery to identify the minimum score for each team and then join this result with the `athlete_wellbeing` table to get the corresponding athlete name.\n\nHere's the SQL query to achieve this:\n\n```sql\nSELECT \n    t.team_id,\n    t.athlete_name,\n    aw.score\nFROM \n    athlete_wellbeing aw\nJOIN \n    (\n        SELECT \n            team_id,\n            MIN(score) AS min_score\n        FROM \n            athlete_wellbeing\n        GROUP BY \n            team_id\n    ) min_scores ON aw.team_id = min_scores.team_id AND aw.score = min_scores.min_score;\n```\n\nThis query works as follows:\n\n1. The inner subquery `(SELECT team_id, MIN(score) AS min_score FROM athlete_wellbeing GROUP BY team_id)` finds the minimum score for each team.\n2. The outer query joins the `athlete_wellbeing` table (`aw`) with the result of the inner subquery (`min_scores`) on both `team_id` and `score`.\n3. This ensures that we only consider athletes who have the lowest score on their respective teams.\n\nThe output will be:\n\n```\nteam_id | athlete",
+    "reference": "SELECT team_id, MIN(score) as lowest_score FROM athlete_wellbeing GROUP BY team_id;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nDELETE FROM Mineral_Extractions_3 WHERE quantity < 40 AND region = 'Africa';\n```",
+    "reference": "DELETE FROM Mineral_Extractions_3 WHERE quantity < 40 AND region = 'Africa';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT * FROM CommunityHealthWorkers WHERE State = 'Florida'",
+    "reference": "SELECT Name FROM CommunityHealthWorkers WHERE State = 'Florida';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To insert new records of clients who have invested in socially responsible funds, you can use the following SQL query:\n\n```sql\nINSERT INTO clients (id, name)\nSELECT id, name\nFROM clients\nWHERE id IN (\n    SELECT client_id\n    FROM investments\n    WHERE fund_type = 'Socially Responsible'\n);\n```\n\nThis query selects the `id` and `name` from the `clients` table where the `client_id` is present in the `client_id` column of the `investments` table for those records where the `fund_type` is 'Socially Responsible'. The result will be a list of new clients who have invested in socially responsible funds.",
+    "reference": "INSERT INTO clients (id, name) VALUES (3, 'Alice Johnson'), (4, 'Bob Brown'); INSERT INTO investments (id, client_id, fund_type, amount) VALUES (1, 3, 'Socially Responsible', 5000), (2, 4, 'Socially Responsible', 6000);",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) \nFROM users \nWHERE country = 'Russia' AND opt_in_targeted_ads = TRUE;\n```",
+    "reference": "SELECT COUNT(*) AS num_users",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM menu_items_all_restaurants WHERE restaurant_id IS NULL",
+    "reference": "SELECT name FROM menu_items_all_restaurants GROUP BY name HAVING COUNT(restaurant_id) = 0;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(claim_amount) FROM claims WHERE policyholder_state = 'New York'",
+    "reference": "SELECT AVG(claim_amount) FROM claims WHERE policyholder_state = 'New York';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the maximum power consumption of machines in the 'tooling' category in the 'plant2', you can use the following SQL query:\n\n```sql\nSELECT MAX(power_consumption) AS max_power_consumption\nFROM machines\nWHERE category = 'tooling'\nAND plant = 'plant2';\n```\n\nThis query selects the maximum value of `power_consumption` from the `machines` table where the `category` is 'tooling' and the `plant` is 'plant2'. The result will be the maximum power consumption for such machines.",
+    "reference": "SELECT MAX(power_consumption) FROM machines WHERE plant = 'plant2' AND category = 'tooling';",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT DonorName\nFROM Donors\nWHERE DonorType = 'Individual'\nORDER BY Amount DESC\nLIMIT 3;\n```",
+    "reference": "SELECT DonorName FROM Donors WHERE DonorType = 'Individual' ORDER BY Amount DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT T1.name, COUNT(T2.id) AS project_count\nFROM countries AS T1\nJOIN climate_change_projects AS T2 ON T1.id = T2.country_id\nGROUP BY T1.name\nORDER BY project_count DESC\nLIMIT 2;\n```",
+    "reference": "SELECT country_id, name, RANK() OVER (PARTITION BY name ORDER BY COUNT(*) DESC) as rank FROM climate_change_projects GROUP BY country_id, name HAVING rank <= 2;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(co2_emission) FROM flights WHERE country = 'United States' AND flight_year = 2021 AND type = 'Domestic';",
+    "reference": "SELECT SUM(co2_emission) FROM flights WHERE type = 'Domestic' AND country = 'United States' AND flight_year = 2021;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(budget) FROM engineering_projects WHERE region = 'Asia'",
+    "reference": "SELECT SUM(budget) FROM bioprocess.engineering_projects WHERE region = 'Asia';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To solve this problem, we need to perform a series of joins and calculations. Here's a step-by-step approach:\n\n1. **Join Grants and Expenses Tables**: We need to join the `Grants` table with the `Expenses` table based on the `NonprofitID`.\n\n2. **Filter by Q1 2022**: We need to filter the data for the first quarter of 2022.\n\n3. **Calculate Average Capacity Building Expenses**: We need to calculate the average expense amount for capacity building in the filtered period.\n\n4. **Check if Nonprofits Received Grants**: We need to check if the nonprofit received any grants in the filtered period.\n\n5. **Compare Expenses with Average**: We need to compare the expenses of the nonprofits who received grants with the calculated average capacity building expenses.\n\nHere is the SQL query to achieve this:\n\n```sql\nWITH Q1_2022_Grants AS (\n    SELECT g.NonprofitID\n    FROM Grants g\n    WHERE g.GrantDate BETWEEN '2022-01-01' AND '2022-03-31'\n),\nQ1_2022_Capacity_Building_Expenses AS (",
+    "reference": "SELECT g.NonprofitID, n.NonprofitName FROM Grants g INNER JOIN Expenses e ON g.NonprofitID = e.NonprofitID INNER JOIN ( SELECT AVG(ExpenseAmount) as AvgExpenseAmount FROM Expenses WHERE ExpenseType = 'Capacity Building' AND ExpenseDate BETWEEN '2022-01-01' AND '2022-03-31' ) t ON 1=1 INNER JOIN Nonprofits n ON g.NonprofitID = n.NonprofitID WHERE g.GrantDate BETWEEN '2022-01-01' AND '2022-03-31' AND e.ExpenseAmount < t.AvgExpenseAmount;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find out how many safety inspections were conducted per month in the last year, you can use the following SQL query:\n\n```sql\nSELECT \n    MONTH(inspection_date) AS month,\n    COUNT(*) AS number_of_inspections\nFROM \n    inspections\nWHERE \n    YEAR(inspection_date) = YEAR(CURDATE()) - 1\nGROUP BY \n    MONTH(inspection_date);\n```\n\nThis query does the following:\n- `MONTH(inspection_date)` extracts the month from the `inspection_date` column.\n- `COUNT(*)` counts the number of inspections for each month.\n- `YEAR(inspection_date) = YEAR(CURDATE()) - 1` filters the inspections to include only those from the last year.\n- `GROUP BY MONTH(inspection_date)` groups the results by month.\n\nThis will give you a list of months and the corresponding count of safety inspections conducted in that month within the last year.",
+    "reference": "SELECT MONTH(inspection_date) as month, COUNT(*) as num_inspections FROM inspections WHERE inspection_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR) GROUP BY month;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the top 3 menu items by revenue across all restaurants, you can use the following SQL query:\n\n```sql\nSELECT m.item_name, SUM(m.price) AS total_revenue\nFROM Menu m\nJOIN Restaurants r ON m.restaurant_id = r.restaurant_id\nGROUP BY m.item_name\nORDER BY total_revenue DESC\nLIMIT 3;\n```\n\nThis query works as follows:\n- It joins the `Menu` table with the `Restaurants` table on the `restaurant_id` column to link each menu item to its corresponding restaurant.\n- It groups the results by `item_name` to aggregate the revenue for each menu item.\n- The `SUM(m.price)` function calculates the total revenue for each menu item.\n- The `ORDER BY total_revenue DESC` sorts the results in descending order based on the total revenue.\n- Finally, the `LIMIT 3` clause restricts the output to the top 3 menu items.\n\nThis will give you the top 3 menu items by revenue across all restaurants.",
+    "reference": "SELECT item_name, SUM(price) as total_revenue FROM Menu GROUP BY item_name ORDER BY total_revenue DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To calculate the percentage of funding received from government sources by region, you can use the following SQL query:\n\n```sql\nSELECT \n    o.region,\n    SUM(CASE WHEN f.source = 'Government' THEN f.amount ELSE 0 END) AS total_funding_from_government,\n    SUM(f.amount) AS total_funding,\n    CAST(SUM(CASE WHEN f.source = 'Government' THEN f.amount ELSE 0 END) * 100 / SUM(f.amount) AS DECIMAL(5, 2)) AS percentage_from_government\nFROM \n    funding f\nJOIN \n    organizations o ON f.organization_id = o.organization_id\nGROUP BY \n    o.region;\n```\n\nThis query performs the following steps:\n1. Joins the `funding` table with the `organizations` table on the `organization_id` column to link funding records with their respective organizations.\n2. Filters the funding records where the source is 'Government'.\n3. Calculates the total funding received from government sources for each region using a CASE statement.\n4. Calculates the total funding received for each region.\n5. Computes the percentage of funding received from government sources by dividing the total government funding by the total funding and multiplying by 100.\n6. Groups the",
+    "reference": "SELECT o.region, 100.0 * AVG(CASE WHEN f.source = 'Government' THEN f.amount ELSE 0 END) / SUM(f.amount) as gov_funding_percentage FROM funding f JOIN organizations o ON f.organization_id = o.organization_id GROUP BY o.region;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To calculate the total revenue generated from the mobile subscribers with unlimited data plans in the Southeastern region for the month of July 2022, you can use the following SQL query:\n\n```sql\nSELECT SUM(p.price) AS total_revenue\nFROM plans p\nJOIN subscribers s ON p.plan_type = s.plan_type\nWHERE s.region = 'Southeastern' AND p.plan_type = 'unlimited'\nAND t.transaction_date BETWEEN '2022-07-01' AND '2022-07-31';\n```\n\nThis query joins the `plans` table with the `subscribers` table on the `plan_type` column to filter subscribers with unlimited data plans and the `region` column to filter subscribers in the Southeastern region. It then filters the transactions by date to include only those in July 2022. Finally, it sums up the prices of the plans to get the total revenue.",
+    "reference": "SELECT SUM(plans.price) FROM subscribers INNER JOIN transactions ON subscribers.id = transactions.subscriber_id INNER JOIN plans ON subscribers.plan_type = plans.plan_type WHERE subscribers.region = 'Southeastern' AND subscribers.plan_type = 'unlimited' AND MONTH(transactions.transaction_date) = 7 AND YEAR(transactions.transaction_date) = 2022;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT name FROM intelligence_operatives ORDER BY number_of_operations DESC LIMIT 1",
+    "reference": "SELECT name FROM intelligence_operatives ORDER BY number_of_operations DESC LIMIT 1;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) FROM memberships WHERE member_type IN ('Gold', 'Silver');\n```",
+    "reference": "SELECT COUNT(*) as num_users FROM memberships WHERE member_type IN ('Gold', 'Silver');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To delete records of mines with CO2 emissions greater than the average in the most recent year, you can use a subquery to find the average CO2 emissions for the most recent year and then delete those records from the `Emission_Statistics` table.\n\nHere's the SQL query to achieve this:\n\n```sql\nDELETE FROM Emission_Statistics\nWHERE CO2_Emissions > (\n    SELECT AVG(CO2_Emissions)\n    FROM Emission_Statistics\n    WHERE YEAR = (\n        SELECT MAX(YEAR)\n        FROM Emission_Statistics\n    )\n);\n```\n\nExplanation:\n1. The innermost subquery `(SELECT MAX(YEAR) FROM Emission_Statistics)` finds the maximum year in the `Emission_Statistics` table.\n2. The middle subquery `(SELECT AVG(CO2_Emissions) FROM Emission_Statistics WHERE YEAR = (...) )` calculates the average CO2 emissions for the most recent year.\n3. The outermost DELETE statement deletes all records from the `Emission_Statistics` table where the CO2 emissions are greater than the calculated average.\n\nThis will remove all mines that have CO2 emissions higher than the average CO2 emissions recorded in the most recent year.",
+    "reference": "DELETE FROM Emission_Statistics WHERE CO2_Emissions > (SELECT AVG(CO2_Emissions) FROM Emission_Statistics) AND Year = (SELECT MAX(Year) FROM Emission_Statistics);",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the total installed capacity of renewable energy projects for each city, you can use the following SQL query:\n\n```sql\nSELECT c.CityName, SUM(re.InstalledCapacity) AS TotalInstalledCapacity\nFROM Cities c\nJOIN RenewableEnergyProjects re ON c.CityID = re.CityID\nGROUP BY c.CityName;\n```\n\nThis query joins the `Cities` table with the `RenewableEnergyProjects` table on the `CityID` column to link cities with their corresponding renewable energy project installations. It then groups the results by the `CityName` and calculates the sum of the `InstalledCapacity` for each group using the `SUM()` function. The result will show the name of each city along with the total installed capacity of renewable energy projects in that city.",
+    "reference": "SELECT Cities.CityName, SUM(RenewableEnergyProjects.InstalledCapacity) FROM Cities INNER JOIN RenewableEnergyProjects ON Cities.CityID = RenewableEnergyProjects.CityID GROUP BY Cities.CityName;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the number of Zika cases reported in Florida in 2018, you can use the following SQL query:\n\n```sql\nSELECT SUM(CaseCount) AS TotalCases\nFROM Zika_Cases\nWHERE State = 'Florida' AND ReportDate BETWEEN '2018-01-01' AND '2018-12-31';\n```\n\nThis query will sum up all the `CaseCount` values from the `Zika_Cases` table where the `State` is 'Florida' and the `ReportDate` falls within the year 2018. The result will be stored in a column named `TotalCases`.",
+    "reference": "SELECT SUM(CaseCount) FROM Zika_Cases WHERE YEAR(ReportDate) = 2018 AND State = 'Florida';",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT SUM(revenue) FROM music_sales WHERE genre = 'Pop';",
+    "reference": "SELECT SUM(revenue) FROM music_sales WHERE genre = 'Pop';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the average temperature per month in each location, you can use the following SQL query:\n\n```sql\nSELECT \n    w.location,\n    EXTRACT(MONTH FROM w.date) AS month,\n    AVG(w.temperature) AS avg_temperature\nFROM \n    Weather w\nGROUP BY \n    w.location, \n    EXTRACT(MONTH FROM w.date);\n```\n\nThis query does the following:\n- `EXTRACT(MONTH FROM w.date)` extracts the month from the `date` column.\n- `GROUP BY w.location, EXTRACT(MONTH FROM w.date)` groups the results by both the location and the month.\n- `AVG(w.temperature)` calculates the average temperature for each group.\n\nThe result will be a table with columns for the location, the month, and the average temperature.",
+    "reference": "SELECT location, EXTRACT(MONTH FROM date) Month, AVG(temperature) Avg_Temperature FROM Weather GROUP BY location, EXTRACT(MONTH FROM date);",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nCREATE TABLE vessel_movement (\n    vessel_id INT,\n    timestamp TIMESTAMP,\n    location VARCHAR(255)\n);\n```",
+    "reference": "CREATE TABLE vessel_movement (vessel_id INT, timestamp TIMESTAMP, location VARCHAR(255));",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the number of electric vehicles sold in California since 2018, you can use the following SQL query:\n\n```sql\nSELECT COUNT(id)\nFROM VehicleSales\nWHERE vehicle_type = 'Electric'\nAND sale_date >= '2018-01-01';\n```\n\nThis query selects the count of `id` from the `VehicleSales` table where the `vehicle_type` is 'Electric' and the `sale_date` is greater than or equal to '2018-01-01'. The result will give you the total number of electric vehicles sold in California since 2018.",
+    "reference": "SELECT SUM(units_sold) FROM VehicleSales WHERE vehicle_type = 'Electric' AND sale_date >= '2018-01-01';",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find which sustainable materials are most frequently used by the top 2 fair trade certified suppliers, we need to follow these steps:\n\n1. Identify the top 2 fair trade certified suppliers.\n2. Count the frequency of each sustainable material used by these suppliers.\n\nHere's the step-by-step SQL query to achieve this:\n\n```sql\n-- Step 1: Identify the top 2 fair trade certified suppliers\nWITH TopSuppliers AS (\n    SELECT id, name\n    FROM fair_trade_suppliers\n    WHERE name IN (\n        SELECT name\n        FROM fair_trade_suppliers\n        GROUP BY name\n        ORDER BY COUNT(*) DESC\n        LIMIT 2\n    )\n)\n\n-- Step 2: Count the frequency of each sustainable material used by these suppliers\nSELECT material, COUNT(*) as frequency\nFROM fair_trade_suppliers\nWHERE id IN (SELECT id FROM TopSuppliers)\nGROUP BY material\nORDER BY frequency DESC;\n```\n\nThis query first identifies the top 2 fair trade certified suppliers using a Common Table Expression (CTE). Then, it counts the frequency of each sustainable material used by these suppliers and orders the results in descending order based on the frequency. The final result will show the most frequently used sustainable materials along with their respective frequencies.",
+    "reference": "SELECT material, SUM(quantity) as total_quantity FROM fair_trade_suppliers WHERE name IN ('Fair Trade Farms', 'Green Earth') GROUP BY material ORDER BY total_quantity DESC LIMIT 2;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To determine which country sources the most sustainable viscose, we need to consider the sustainability of the viscose production process. Since the question does not specify any criteria for sustainability, I'll assume that \"sustainability\" means the lowest carbon footprint or the least environmental impact.\n\nHere's a step-by-step approach to solve this problem:\n\n1. **Identify the relevant table**: The `viscose` table contains information about the countries and their quantities of viscose produced.\n\n2. **Group by country**: We need to group the data by country to calculate the total quantity of viscose produced in each country.\n\n3. **Order by total quantity**: We need to order the countries based on the total quantity of viscose produced in descending order to find the country with the highest production.\n\n4. **Limit to the top result**: Since we are looking for the country with the most sustainable viscose, we can limit the result to the top row.\n\nHere is the SQL query to achieve this:\n\n```sql\nSELECT country, SUM(quantity) AS total_quantity\nFROM viscose\nGROUP BY country\nORDER BY total_quantity DESC\nLIMIT 1;\n```\n\nThis query will return the country with the highest total quantity of viscose produced, assuming that the quantity represents the amount",
+    "reference": "SELECT country, SUM(quantity) as total_quantity FROM viscose GROUP BY country ORDER BY total_quantity DESC LIMIT 1;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find out how many fish are in each cage at the Chilean fish farm 'Farm C', you can use the following SQL query:\n\n```sql\nSELECT cage_number, SUM(fish_count) AS total_fish\nFROM fish_cages\nWHERE farm_id = 3 AND cage_number IN (\n    SELECT cage_number\n    FROM fish_cages\n    WHERE farm_id = 3\n)\nGROUP BY cage_number;\n```\n\nThis query works as follows:\n1. It selects `cage_number` and calculates the sum of `fish_count` for each cage.\n2. The subquery `(SELECT cage_number FROM fish_cages WHERE farm_id = 3)` retrieves all cage numbers from the 'Fish cages' table where the farm ID is 'Farm C'.\n3. The outer query filters the main `fish_cages` table to include only those rows where the `farm_id` is 'Farm C' and the `cage_number` matches any of the cage numbers retrieved by the subquery.\n4. Finally, it groups the results by `cage_number` to aggregate the fish counts for each cage.",
+    "reference": "SELECT cage_number, fish_count FROM fish_cages WHERE farm_id = (SELECT id FROM salmon_farms WHERE name = 'Farm C' AND country = 'Chile' LIMIT 1);",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find out who are the volunteers for a specific program, you can use the following SQL query:\n\n```sql\nSELECT name FROM Volunteer WHERE program_id = <program_id>;\n```\n\nReplace `<program_id>` with the actual ID of the program for which you want to find the volunteers. This query will return the names of all volunteers associated with that program.",
+    "reference": "SELECT Volunteer.name FROM Volunteer WHERE Volunteer.program_id = [program_id];",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT country, COUNT(*) AS number_of_operations\nFROM peacekeeping_operations_2\nWHERE continent = 'Africa'\nGROUP BY country;\n```",
+    "reference": "SELECT country, COUNT(*) as total_operations FROM peacekeeping_operations_2 WHERE continent = 'Africa' GROUP BY country;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM MenuItems WHERE has_meat = TRUE;",
+    "reference": "SELECT COUNT(*) as num_meat_items FROM MenuItems WHERE has_meat = TRUE;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nINSERT INTO Brands (BrandID, BrandName, Country, IsVegan, IsCrueltyFree)\nVALUES (4, 'India Beauty', 'India', true, true);\n```",
+    "reference": "INSERT INTO Brands (BrandID, BrandName, Country, IsVegan, IsCrueltyFree) VALUES (4, 'Kama Ayurveda', 'India', true, true);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT \n    CASE \n        WHEN MONTH(donation_date) BETWEEN 7 AND 9 THEN 'Q3'\n        ELSE 'Q4'\n    END AS quarter,\n    COUNT(*) AS total_donations,\n    AVG(donation_amount) AS average_donation\nFROM \n    donations\nWHERE \n    YEAR(donation_date) = 2020\nGROUP BY \n    quarter;\n```\n\nThis query first categorizes each donation into either Q3 or Q4 based on its month. It then counts the number of donations for each quarter and calculates the average donation amount for each quarter using the `COUNT(*)` and `AVG()` functions respectively. The results are grouped by quarter to provide a clear overview of donations made during these specific quarters.",
+    "reference": "SELECT QUARTER(donation_date) AS quarter, COUNT(*) AS num_donations, AVG(donation_amount) AS avg_donation_amount FROM donations WHERE YEAR(donation_date) = 2020 AND QUARTER(donation_date) IN (3, 4) GROUP BY quarter;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT equipment_name, equipment_type FROM military_equipment WHERE equipment_status = 'Active';\n```",
+    "reference": "SELECT equipment_name, equipment_type FROM military_equipment WHERE equipment_status = 'Active';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT r.rate FROM recycling_rates r JOIN factories f ON r.factory_id = f.id WHERE f.waste_generation > 1000",
+    "reference": "SELECT r.rate FROM recycling_rates r JOIN factories f ON r.factory_id = f.id WHERE f.waste_generation > 1000;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT country, SUM(investment_amount) as total_investment\nFROM finance\nGROUP BY country;",
+    "reference": "SELECT country, SUM(investment_amount) FROM finance GROUP BY country;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the percentage of unique users who have streamed songs from the Jazz genre out of the total number of unique users, you can use the following SQL query:\n\n```sql\nSELECT \n    CAST(COUNT(DISTINCT T1.UserID) AS FLOAT) * 100 / COUNT(T2.UserID)\nFROM \n    JazzStreamUsers AS T1\nJOIN \n    TotalStreamUsers AS T2 ON T1.UserID = T2.UserID;\n```\n\nThis query works as follows:\n\n1. `COUNT(DISTINCT T1.UserID)` counts the number of unique user IDs in the `JazzStreamUsers` table.\n2. `COUNT(T2.UserID)` counts the number of unique user IDs in the `TotalStreamUsers` table.\n3. The division of these two counts gives the ratio of unique users who have streamed songs from the Jazz genre to the total number of unique users.\n4. Finally, the result is multiplied by 100 to convert it into a percentage.\n\nThis will give you the desired percentage value.",
+    "reference": "SELECT 100.0 * COUNT(DISTINCT JazzStreamUsers.UserID) / COUNT(DISTINCT TotalStreamUsers.UserID) FROM JazzStreamUsers, TotalStreamUsers;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nDELETE FROM employee_records WHERE leaving_date < '2019-01-01';\n```",
+    "reference": "DELETE FROM employee_records WHERE leaving_date < '2019-01-01';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(product_id)\nFROM accessible_tech\nWHERE product_release_year IN (2019, 2020)\nAND company_region IN ('North America', 'Europe');\n```",
+    "reference": "SELECT COUNT(*) FROM accessible_tech WHERE product_release_year BETWEEN 2019 AND 2020 AND company_region IN ('North America', 'Europe');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT sd.district_name, COUNT(st.student_id) AS student_count\nFROM school_districts sd\nJOIN students st ON sd.district_id = st.district_id\nGROUP BY sd.district_name\nORDER BY student_count DESC;\n```",
+    "reference": "SELECT sd.district_name, COUNT(s.student_id) as num_students FROM students s JOIN school_districts sd ON s.district_id = sd.district_id GROUP BY sd.district_name ORDER BY num_students DESC;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) AS total_tourists\nFROM australia_tourists\nWHERE visit_year = 2022;\n```",
+    "reference": "SELECT visit_month, SUM(num_tourists) as total_tourists FROM australia_tourists WHERE visit_year = 2022 GROUP BY visit_month;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT DISTINCT T1.source_name\nFROM threat_intelligence_sources AS T1\nJOIN (\n    SELECT source_id\n    FROM threat_intelligence_sources\n    WHERE threat_type = 'malware'\n      AND last_updated >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)\n) AS T2 ON T1.source_id = T2.source_id;\n```",
+    "reference": "SELECT DISTINCT source_name FROM threat_intelligence_sources WHERE threat_type = 'Malware' AND last_updated >= NOW() - INTERVAL '1 year';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT MIN(id) AS min_id\nFROM community_development\nWHERE location = 'Africa'\nAND YEAR >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR)\nAND completed = TRUE;\n```",
+    "reference": "SELECT MIN(year) - 5, MIN(completed) FROM community_development WHERE location LIKE '%Africa%' AND completed = TRUE AND year > (SELECT MAX(year) FROM community_development WHERE location LIKE '%Africa%' AND completed = TRUE AND year < (SELECT MAX(year) FROM community_development WHERE location LIKE '%Africa%') - 5);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To calculate the percentage of patients who received therapy in 'clinic_1' and 'clinic_2', you can use the following SQL query:\n\n```sql\nSELECT \n    SUM(CASE WHEN T1.therapy_received THEN 1 ELSE 0 END) AS therapy_count_clinic_1,\n    SUM(CASE WHEN T2.therapy_received THEN 1 ELSE 0 END) AS therapy_count_clinic_2,\n    COUNT(T1.patient_id) AS total_patients_clinic_1,\n    COUNT(T2.patient_id) AS total_patients_clinic_2,\n    CAST(SUM(CASE WHEN T1.therapy_received THEN 1 ELSE 0 END) AS DECIMAL(5, 2)) * 100 / COUNT(T1.patient_id) AS percentage_clinic_1,\n    CAST(SUM(CASE WHEN T2.therapy_received THEN 1 ELSE 0 END) AS DECIMAL(5, 2)) * 100 / COUNT(T2.patient_id) AS percentage_clinic_2\nFROM \n    clinic_1 AS T1\nJOIN \n    clinic_2 AS T2 ON T1.patient_id = T2.patient_id;\n```\n\nThis query performs the following steps:\n1. It",
+    "reference": "SELECT clinic, COUNT(*) * 100.0 / total_patients AS therapy_percentage FROM (SELECT 'clinic_1' AS clinic, therapy_received FROM clinic_1 UNION ALL SELECT 'clinic_2' AS clinic, therapy_received FROM clinic_2) AS all_clinics CROSS JOIN (SELECT COUNT(*) AS total_patients FROM (SELECT patient_id FROM clinic_1 UNION SELECT patient_id FROM clinic_2)) AS totals GROUP BY clinic;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find out how many female and male authors have contributed to the articles, you can use a combination of `COUNT` and `CASE` statements in SQL. Here's the query:\n\n```sql\nSELECT \n    CASE \n        WHEN T1.gender = 'Female' THEN 'Female'\n        ELSE 'Male'\n    END AS Gender,\n    COUNT(T1.id) AS Count\nFROM \n    Authors AS T1\nJOIN \n    ArticleAuthors AS T2 ON T1.id = T2.author_id\nGROUP BY \n    CASE \n        WHEN T1.gender = 'Female' THEN 'Female'\n        ELSE 'Male'\n    END;\n```\n\nThis query works as follows:\n\n1. It joins the `Authors` table (`T1`) with the `ArticleAuthors` table (`T2`) on the `author_id` field.\n2. The `CASE` statement is used to categorize each author into either 'Female' or 'Male'.\n3. The `COUNT` function counts the number of rows for each category.\n4. Finally, it groups the results by the categorized gender.\n\nThe result will show the count of female and male authors who have contributed to the articles.",
+    "reference": "SELECT gender, COUNT(author_id) as num_authors FROM ArticleAuthors aa JOIN Authors a ON aa.author_id = a.id GROUP BY gender;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT AVG(rating) FROM products WHERE organic = TRUE AND region = 'North America'",
+    "reference": "SELECT AVG(rating) AS average_rating FROM products WHERE region = 'North America' AND organic = true;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT country, energy_type, COUNT(*) AS project_count\nFROM energy_storage\nWHERE country IN ('India', 'Japan')\nGROUP BY country, energy_type;\n```",
+    "reference": "SELECT country, energy_type, SUM(project_count) FROM energy_storage WHERE country IN ('India', 'Japan') GROUP BY country, energy_type;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the percentage of tenured faculty who are female, you can use the following SQL query:\n\n```sql\nSELECT \n    CAST(SUM(CASE WHEN t.tenured = TRUE AND f.gender = 'Female' THEN 1 ELSE 0 END) AS DECIMAL(5, 2)) * 100 / COUNT(f.id) AS percentage_female_tenured\nFROM \n    faculty f\nJOIN \n    tenure t ON f.id = t.faculty_id;\n```\n\nThis query works as follows:\n- It joins the `faculty` table with the `tenure` table on the `id` column.\n- It uses a `CASE` statement to count the number of tenured faculty members who are female.\n- The `SUM` function calculates the total count of such faculty members.\n- The `COUNT` function counts the total number of faculty members.\n- Finally, it calculates the percentage by multiplying the sum by 100 and dividing by the total count.\n\nThe result will be the percentage of tenured faculty who are female.",
+    "reference": "SELECT (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM faculty WHERE tenured = true)) AS percentage FROM faculty WHERE gender = 'Female' AND tenured = true;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT MIN(price) FROM products WHERE product_type = 'Makeup' AND is_vegan = FALSE;",
+    "reference": "SELECT MIN(price) FROM products WHERE product_type = 'Makeup' AND is_vegan = false;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nINSERT INTO WorkoutSessions (MemberId, WorkoutTypeId, Duration, SessionDate)\nVALUES \n(1, 1, 60, '2023-04-01 10:00:00'),\n(2, 2, 90, '2023-04-02 15:30:00');\n```",
+    "reference": "INSERT INTO WorkoutSessions (Id, MemberId, WorkoutTypeId, Duration, SessionDate) VALUES (101, 10, 5, 60, '2022-01-10'), (102, 12, 7, 45, '2022-01-12');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(total_assets) FROM shariah_banks WHERE bank_name LIKE '%Shariah%' AND location = 'USA';",
+    "reference": "SELECT SUM(total_assets) FROM shariah_banks WHERE location = 'USA';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT release_year, viewership FROM tv_shows ORDER BY viewership DESC LIMIT 1",
+    "reference": "SELECT release_year, viewership FROM tv_shows ORDER BY viewership DESC LIMIT 1;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(funding_amount) FROM community_support WHERE project_type = 'conservation' AND YEAR = 2020;",
+    "reference": "SELECT SUM(funding_amount) FROM community_support WHERE project_type = 'conservation' AND year = 2020;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT AVG(age) AS average_age\nFROM patients\nWHERE lgbtq_identification = TRUE AND therapy = TRUE;\n```",
+    "reference": "SELECT AVG(age) FROM patients WHERE therapy = TRUE AND lgbtq_identification = TRUE;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(CO2_emissions * reduction_percentage) AS total_reduction FROM emissions WHERE country IN ('Thailand', 'Indonesia', 'Vietnam', 'Malaysia') AND activity_type = 'Sustainable transportation'",
+    "reference": "SELECT SUM(CO2_emissions * reduction_percentage) FROM emissions WHERE country LIKE 'Southeast%';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To find the top 3 music genres by total listening time in the United States, you can use the following SQL query:\n\n```sql\nSELECT T1.genre, T1.total_time\nFROM (\n    SELECT genre, SUM(listening_time) as total_time\n    FROM music_streams\n    WHERE country_code = 'US'\n    GROUP BY genre\n) AS T1\nORDER BY T1.total_time DESC\nLIMIT 3;\n```\n\nThis query first filters the `music_streams` table to include only records where the `country_code` is 'US'. It then groups these records by `genre` and calculates the total listening time for each genre using the `SUM()` function. The results are ordered in descending order based on the total listening time and limited to the top 3 genres using the `LIMIT` clause.",
+    "reference": " SELECT genre, total_time FROM (   SELECT genre, total_time,          ROW_NUMBER() OVER (ORDER BY total_time DESC) as rank   FROM stream_summary ) subquery WHERE rank <= 3; ",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To list the top 5 most popular sizes among customers, you can use the following SQL query:\n\n```sql\nSELECT size, COUNT(*) as order_count\nFROM orders\nGROUP BY size\nORDER BY order_count DESC\nLIMIT 5;\n```\n\nThis query groups the orders by size, counts the number of orders for each size, sorts the results in descending order based on the count, and limits the output to the top 5 sizes.",
+    "reference": "SELECT size, COUNT(*) as popularity FROM orders GROUP BY size ORDER BY popularity DESC LIMIT 5;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT MIN(expression_level) FROM GeneticData WHERE gene_name = 'XYZ';",
+    "reference": "SELECT MIN(expression_level) FROM GeneticData WHERE gene_name = 'XYZ';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT region, COUNT(num_workers) AS total_workers\nFROM factories\nWHERE circular_economy = TRUE\nGROUP BY region;\n```",
+    "reference": "SELECT region, SUM(num_workers) as total_workers FROM factories WHERE circular_economy = true GROUP BY region;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(Salary) FROM Employees WHERE Gender = 'Non-binary' AND Department = 'HR';",
+    "reference": "SELECT AVG(Salary) FROM Employees WHERE Gender = 'Non-binary' AND Department = 'HR';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(Age) FROM Players WHERE Region = 'Africa'",
+    "reference": "SELECT AVG(Age) FROM Players WHERE Region = 'Africa';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) AS total_incidents, category \nFROM cybersecurity_incidents \nWHERE region = 'Europe' AND incident_date >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR)\nGROUP BY category;\n```",
+    "reference": "SELECT COUNT(*), category FROM cybersecurity_incidents WHERE region = 'Europe' AND incident_date >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR) GROUP BY category;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To compare the production quantity of indica and sativa strains in California and Colorado, you can use the following SQL query:\n\n```sql\nSELECT \n    strain_type,\n    SUM(CASE WHEN state = 'California' THEN production_quantity ELSE 0 END) AS california_indica,\n    SUM(CASE WHEN state = 'California' THEN production_quantity ELSE 0 END) + SUM(CASE WHEN state = 'Colorado' THEN production_quantity ELSE 0 END) AS california_total,\n    SUM(CASE WHEN state = 'Colorado' THEN production_quantity ELSE 0 END) AS colorado_sativa,\n    SUM(CASE WHEN state = 'Colorado' THEN production_quantity ELSE 0 END) + SUM(CASE WHEN state = 'California' THEN production_quantity ELSE 0 END) AS colorado_total\nFROM \n    production\nWHERE \n    strain_type IN ('indica', 'sativa');\n```\n\nThis query will return a result set with the following columns:\n- `strain_type`: The type of strain (indica or sativa).\n- `california_indica`: The total production quantity of indica strains in California.\n- `california_total`: The total production quantity of all strains in California.\n- `colorado_sativa`: The total production quantity of",
+    "reference": "SELECT strain_type, state, production_quantity FROM production WHERE state IN ('California', 'Colorado') ORDER BY state, strain_type;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To solve this problem, we need to join the `Purchase_History` table with the `Size_Categories` table on the `size_id` column and then filter the results based on the purchase date being within the last 3 months. Finally, we group the results by size category and count the number of customers for each group.\n\nHere's the SQL query to achieve this:\n\n```sql\nSELECT \n    sc.size_category,\n    COUNT(ph.customer_id) AS customer_count\nFROM \n    Purchase_History ph\nJOIN \n    Size_Categories sc ON ph.size_id = sc.size_id\nWHERE \n    ph.purchase_date >= CURDATE() - INTERVAL 3 MONTH\nGROUP BY \n    sc.size_category;\n```\n\nThis query will return a result set with two columns: `size_category` and `customer_count`. The `COUNT(ph.customer_id)` function counts the number of customers who have purchased in the last 3 months for each size category. The `WHERE` clause filters the records to include only those where the purchase date is within the last 3 months. The `GROUP BY` clause groups the results by size category.",
+    "reference": "SELECT size_category, COUNT(*) FROM Size_Categories JOIN Purchase_History ON Size_Categories.size_id = Purchase_History.size_id WHERE purchase_date BETWEEN DATE_SUB(CURRENT_DATE, INTERVAL 3 MONTH) AND CURRENT_DATE GROUP BY size_category;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the total sales revenue for the top 3 drugs in 2020, you can use the following SQL query:\n\n```sql\nSELECT d.name, SUM(sd.revenue) AS total_revenue\nFROM sales.drugs d\nJOIN sales.sales_data sd ON d.id = sd.drug_id\nWHERE sd.year = 2020\nGROUP BY d.name\nORDER BY total_revenue DESC\nLIMIT 3;\n```\n\nThis query joins the `sales.drugs` table with the `sales.sales_data` table on the `id` column to link each drug to its corresponding sales data. It filters the results to include only those records from 2020 and groups the results by drug name. The `SUM` function is used to calculate the total revenue for each drug, and the `ORDER BY` clause sorts the results in descending order based on the total revenue. Finally, the `LIMIT 3` clause restricts the output to the top 3 drugs.",
+    "reference": "SELECT d.name, SUM(sd.revenue) FROM sales.sales_data sd JOIN sales.drugs d ON sd.drug_id = d.id WHERE sd.year = 2020 GROUP BY d.name ORDER BY SUM(sd.revenue) DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT YEAR, COUNT(*) AS num_cases_resolved\nFROM cases\nWHERE restorative_justice = TRUE\nGROUP BY YEAR;\n```",
+    "reference": "SELECT year, COUNT(*) FROM cases WHERE restorative_justice = TRUE GROUP BY year;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT site_id FROM MarineLifeResearch ORDER BY depth DESC LIMIT 3",
+    "reference": "SELECT site_id, depth FROM OceanExplorer.MarineLifeResearch ORDER BY depth DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(temperature) FROM ocean_temperatures WHERE ocean = 'Arctic Ocean';",
+    "reference": "SELECT MAX(temperature) FROM ocean_temperatures WHERE ocean = 'Arctic Ocean';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT \n    ProvinceName,\n    ClinicName,\n    CAST(Capacity AS DECIMAL) / Utilization * 100 AS UtilizationRate\nFROM \n    CapacityUtilization\nORDER BY \n    ProvinceName, ClinicName;\n```",
+    "reference": "SELECT ProvinceName, ClinicName, Utilization, PERCENT_RANK() OVER (PARTITION BY ProvinceName ORDER BY Utilization DESC) AS PercentRank FROM CapacityUtilization",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT province, improvement * 100 AS improvement_percentage\nFROM energy_efficiency_province\nORDER BY improvement_percentage DESC;\n```",
+    "reference": "SELECT province, improvement, ROW_NUMBER() OVER (ORDER BY improvement DESC) as rank FROM energy_efficiency_province;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To answer this question, we need to join the `fish_farms` table with the `fish_harvest` table based on the `farm_id`. Then, we can filter the results to include only those farms located in Africa and harvested within the last quarter. Finally, we sum up the quantities of fish harvested.\n\nHere's the SQL query to achieve this:\n\n```sql\nSELECT SUM(fh.quantity) AS total_fish_harvested\nFROM fish_farms ff\nJOIN fish_harvest fh ON ff.id = fh.farm_id\nWHERE ff.country = 'Africa'\nAND fh.date >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH);\n```\n\nThis query will return the total number of fish harvested from farms in the African region within the last quarter.",
+    "reference": "SELECT SUM(quantity) as total_harvested FROM fish_harvest WHERE date BETWEEN '2022-04-01' AND '2022-06-30' AND farm_id IN (SELECT id FROM fish_farms WHERE country IN ('Africa', 'Egypt', 'Tunisia', 'Morocco'));",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT COUNT(*) \nFROM transportation_projects \nWHERE region = 'Southwest' AND completion_date >= NOW() - INTERVAL 5 YEAR;\n```",
+    "reference": "SELECT COUNT(*) FROM transportation_projects WHERE region = 'Southwest' AND completion_date >= DATE_SUB(CURRENT_DATE, INTERVAL 5 YEAR);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM cultural_sites WHERE site_id = 4",
+    "reference": "SELECT name FROM cultural_sites WHERE site_id = 4;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT s.name AS SupplierName, p.name AS ProductName, s.location AS Location, s.sustainable_practices AS SustainablePractices, s.id AS SupplierID, p.id AS ProductID, s.quantity AS Quantity\nFROM suppliers s\nJOIN products p ON s.id = p.supplier_id\nWHERE s.location = 'India' AND s.sustainable_practices = TRUE;\n```",
+    "reference": "SELECT s.name AS supplier_name, p.name AS product_name, sales.quantity FROM sales JOIN products ON sales.product_id = products.id JOIN suppliers ON products.supplier_id = suppliers.id WHERE suppliers.location = 'India' AND suppliers.sustainable_practices = TRUE;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To calculate the monthly energy consumption trend for a specific hotel, you can use the following SQL query:\n\n```sql\nSELECT month, AVG(energy_consumption) AS average_energy\nFROM hotels\nWHERE hotel_name = 'Hotel A'\nGROUP BY month;\n```\n\nThis query will return the average energy consumption for each month of the specified hotel ('Hotel A'). The `AVG` function calculates the mean value of the `energy_consumption` column, and the `GROUP BY` clause groups the results by the `month` column to provide the average energy consumption for each month.",
+    "reference": "SELECT month, energy_consumption, ROW_NUMBER() OVER (ORDER BY month) as rank FROM hotels WHERE hotel_name = 'Hotel A' ORDER BY month;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT O.OrgName, AVG(OD.DonationAmount) AS AvgDonationAmount\nFROM Organizations O\nJOIN OrganizationDonations OD ON O.OrgID = OD.OrgID\nWHERE OD.DonationYear = 2019\nGROUP BY O.OrgName;\n```",
+    "reference": "SELECT o.OrgName, AVG(od.DonationAmount) FROM OrganizationDonations od INNER JOIN Organizations o ON od.OrgID = o.OrgID WHERE od.DonationYear = 2019 GROUP BY o.OrgName;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To update the salary of the 'engineering' department manager to $70,000, you can use the following SQL query:\n\n```sql\nUPDATE employees\nSET salary = 70000.0\nWHERE department = 'engineering';\n```\n\nThis query will set the `salary` column to 70,000 for all rows in the `employees` table where the `department` is 'engineering'.",
+    "reference": "WITH cte AS (UPDATE departments SET salary = 70000.0 WHERE name = 'engineering' AND manager IS NOT NULL RETURNING manager) UPDATE employees SET salary = (SELECT salary FROM cte) WHERE name = (SELECT manager FROM cte);",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "SELECT MIN(price) FROM products WHERE is_natural = TRUE AND country = 'Germany'",
+    "reference": "SELECT MIN(price) FROM products WHERE is_natural = TRUE AND country = 'Germany';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To update the donation amount in the 'Donations' table, you can use the `UPDATE` statement. Here's how you can do it:\n\n```sql\nUPDATE Donations\nSET Amount = 50.00\nWHERE DonationID = 1;\n```\n\nIn this example, we are updating the donation amount to $50.00 for the donation with a specific `DonationID`. Make sure to replace `1` with the actual `DonationID` of the record you want to update.",
+    "reference": "UPDATE Donations SET Amount = 600.00 WHERE DonationID = 301;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nDELETE FROM Products WHERE IsSafe = FALSE;\n```",
+    "reference": "DELETE FROM Products WHERE IsSafe = false;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To calculate the total revenue for each category from the `sales` table, you can use the following SQL query:\n\n```sql\nSELECT \n    c.category_name,\n    SUM(s.quantity * s.price) AS total_revenue\nFROM \n    categories c\nJOIN \n    sales s ON c.id = s.product_id\nGROUP BY \n    c.category_name;\n```\n\nThis query does the following:\n1. Joins the `categories` table (`c`) with the `sales` table (`s`) on the condition that the `product_id` in the `sales` table matches the `id` in the `categories` table.\n2. Groups the results by the `category_name` column from the `categories` table.\n3. Calculates the total revenue for each group by multiplying the `quantity` and `price` columns from the `sales` table and summing them up.\n\nThe result will be a list of categories along with their corresponding total revenues.",
+    "reference": "SELECT category, SUM(quantity * price) as total_revenue FROM sales JOIN garments ON sales.product_id = garments.id GROUP BY category;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT AVG(energy_efficiency_kwh_m2_year), COUNT(*) \nFROM buildings \nWHERE country = 'UK' AND floor_area_m2 > 1000 AND energy_efficiency_rating = 'A';\n```",
+    "reference": "SELECT AVG(energy_efficiency_kwh_m2_year) AS avg_efficiency, COUNT(*) FILTER (WHERE energy_efficiency_rating = 'A') AS num_buildings_rating_A FROM buildings WHERE country = 'UK' AND floor_area_m2 > 1000;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nDELETE FROM cases WHERE case_type = 'Probate';\n```",
+    "reference": "DELETE FROM cases WHERE case_type = 'Probate';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM coal_mines WHERE location = 'Queensland, Australia' AND production_rate > 7500",
+    "reference": "SELECT name FROM coal_mines WHERE production_rate > 7500 AND location LIKE '%Australia%';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT FishSpecies FROM Fish WHERE FishSpecies NOT IN (SELECT FishSpecies FROM Farm WHERE Location = 'Canada')",
+    "reference": "SELECT Fish.FishSpecies FROM Fish LEFT JOIN Farm ON Fish.FishSpecies = Farm.FishSpecies WHERE Farm.Location IS NULL;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT SUM(amount) AS total_amount\nFROM humanitarian_assistance\nWHERE country = 'Canada'\nAND year BETWEEN 2010 AND 2015;\n```",
+    "reference": "SELECT SUM(amount) FROM humanitarian_assistance WHERE country = 'Canada' AND year BETWEEN 2010 AND 2015;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "```sql\nSELECT id, cost FROM InfrastructureProjects WHERE category = 'Roads';\n```",
+    "reference": "SELECT * FROM InfrastructureProjects WHERE category = 'Roads';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "To delete records of a specific drug from the `drug_approval` table, you can use the following SQL query:\n\n```sql\nDELETE FROM drug_approval WHERE drug_code = 'DR001';\n```\n\nThis query will remove all rows where the `drug_code` is 'DR001'. Make sure to replace 'DR001' with the actual drug code you want to delete.",
+    "reference": "DELETE FROM drug_approval WHERE drug_code = 'DR001';",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "To find the most common treatment approach for patients with PTSD, you can use the following SQL query:\n\n```sql\nSELECT T2.treatment_name AS Most_Common_Treatment\nFROM patient AS P\nJOIN treatment AS T ON P.patient_id = T.patient_id\nJOIN condition_mapping AS CM ON P.condition = CM.condition\nWHERE CM.condition = 'PTSD'\nGROUP BY T2.treatment_name\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```\n\nThis query joins the `patient`, `treatment`, and `condition_mapping` tables based on their relationships. It filters the results to include only patients with a condition of 'PTSD'. The `GROUP BY` clause groups the results by the treatment name, and the `COUNT(*)` function counts the number of occurrences of each treatment. Finally, the `ORDER BY` clause sorts the treatments in descending order based on the count, and the `LIMIT 1` clause returns only the top result, which is the most common treatment approach for patients with PTSD.",
+    "reference": "SELECT treatment, COUNT(patient_id) AS num_patients FROM treatment JOIN condition_mapping ON TRUE GROUP BY treatment ORDER BY num_patients DESC LIMIT 1;",
+    "exact_match": false,
+    "valid_sql": false
+  },
+  {
+    "prediction": "```sql\nSELECT SUM(CASE WHEN country = 'Japan' THEN 1 ELSE 0 END) + SUM(CASE WHEN country = 'China' THEN 1 ELSE 0 END) AS total_ai_safety_incidents\nFROM safety_incidents;\n```",
+    "reference": "SELECT COUNT(*) as num_incidents FROM safety_incidents WHERE country IN ('Japan', 'China');",
+    "exact_match": false,
+    "valid_sql": true
+  }
+]

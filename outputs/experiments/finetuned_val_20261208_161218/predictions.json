@@ -1,0 +1,902 @@
+[
+  {
+    "prediction": "SELECT COUNT(*) FROM vaccination_centers UNION SELECT COUNT(*) FROM testing_sites;",
+    "reference": "SELECT COUNT(*) FROM vaccination_centers UNION SELECT COUNT(*) FROM testing_sites;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT operation_name, budget FROM military_operations WHERE region = 'Americas' ORDER BY budget DESC;",
+    "reference": "SELECT * FROM military_operations WHERE region = 'Americas' ORDER BY budget DESC;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(amount) FROM RD_expenditures WHERE region = 'EU';",
+    "reference": "SELECT region, MAX(amount) as max_expenditure FROM RD_expenditures WHERE region = 'EU';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM CommunityHealthWorkers WHERE MentalHealthParity = FALSE;",
+    "reference": "SELECT COUNT(*) FROM CommunityHealthWorkers WHERE MentalHealthParity = FALSE;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT mission_name, launch_date, mission_status FROM space_missions WHERE launch_date < '1990-01-01';",
+    "reference": "SELECT mission_name, launch_date, mission_status FROM space_missions WHERE launch_date < '1990-01-01';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(Score) AS MinScore, MAX(Score) AS MaxScore FROM Players WHERE Country = 'UK';",
+    "reference": "SELECT MIN(Score), MAX(Score) FROM Players WHERE Country = 'UK';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT S.name, M.medical_condition FROM Spacecraft AS S LEFT JOIN Medical_Data AS M ON S.id = M.astronaut_id WHERE S.launch_date IS NULL;",
+    "reference": "SELECT s.name, m.medical_condition FROM Spacecraft s LEFT JOIN Medical_Data m ON s.id = m.astronaut_id WHERE s.launch_date > CURDATE();",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM peacekeeping_ops WHERE leader LIKE '%Women%' AND start_date >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR);",
+    "reference": "SELECT COUNT(*) as total_women_led_ops FROM peacekeeping_ops WHERE leader LIKE 'Captain%' OR leader LIKE 'Major%' OR leader LIKE 'Colonel%' OR leader LIKE 'General%' OR leader LIKE 'Lieutenant%' AND start_date >= DATEADD(year, -5, GETDATE());",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT genre, SUM(price) / COUNT(*) * 100 AS ticket_sales_percentage FROM music_festival_sales GROUP BY genre;",
+    "reference": "SELECT genre, ROUND(100 * SUM(price)/(SELECT SUM(price) FROM music_festival_sales), 2) as percentage_of_sales FROM music_festival_sales GROUP BY genre;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(initiatives) FROM community_policing WHERE city = 'New York' AND year = 2022;",
+    "reference": "SELECT SUM(initiatives) FROM community_policing WHERE city = 'New York' AND year = 2022;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(c.weight) FROM cargo c JOIN port p ON c.handling_date BETWEEN '2018-04-01' AND '2018-06-30' WHERE p.port_name = 'Vancouver';",
+    "reference": "SELECT AVG(c.weight) as avg_weight, p.port_name, p.quarter FROM cargo c INNER JOIN port p ON c.port_id = p.id WHERE p.quarter = 2 AND YEAR(c.handling_date) = 2018 GROUP BY p.port_name, p.quarter;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "INSERT INTO teams (league) VALUES ('NFL');",
+    "reference": "ALTER TABLE teams ADD league VARCHAR(50);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "INSERT INTO rescue_center_animals (animal_id, animal_name, region) VALUES (1, 'Kiwi', 'New Zealand Islands');",
+    "reference": "INSERT INTO rescue_center_animals (animal_id, animal_name, region) VALUES (3, 'Kiwi', 'New Zealand Islands');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT metric_name FROM health_equity_metrics WHERE city = 'Seattle' AND community = 'Asian';",
+    "reference": "SELECT metric_name FROM health_equity_metrics WHERE city = 'Seattle' AND community = 'Asian';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) AS total_initiatives FROM smart_city_initiatives WHERE region = 'SA' ORDER BY initiative_id; SELECT COUNT(*) AS transport_energy_efficiency FROM smart_city_initiatives WHERE region = 'SA' AND (category = 'Transportation' OR category = 'Energy Efficiency') ORDER BY initiative_id;",
+    "reference": "SELECT category AS initiative, COUNT(*) AS num_initiatives FROM smart_city_initiatives WHERE region = 'SA' AND category IN ('Transportation', 'Energy Efficiency') GROUP BY initiative ORDER BY initiative;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) as NumberOfVolunteers, ProgramID FROM VolunteerPrograms GROUP BY ProgramID;",
+    "reference": "SELECT Programs.ProgramName, COUNT(VolunteerPrograms.VolunteerID) FROM VolunteerPrograms INNER JOIN Volunteers ON VolunteerPrograms.VolunteerID = Volunteers.VolunteerID INNER JOIN Programs ON VolunteerPrograms.ProgramID = Programs.ProgramID GROUP BY Programs.ProgramName;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT species, SUM(animal_count) as total_animals FROM AnimalPopulation GROUP BY species;",
+    "reference": "SELECT species, COUNT(*) as animal_count FROM AnimalPopulation GROUP BY species;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT YEAR(launch_date) AS year, COUNT(*) FROM justice_programs WHERE program_type = 'Restorative Justice' GROUP BY YEAR(launch_date);",
+    "reference": "SELECT EXTRACT(YEAR FROM launch_date) as year, COUNT(*) as num_programs FROM justice_programs WHERE program_type = 'Restorative Justice' GROUP BY year;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(CASE WHEN Province IN ('QC', 'ON') THEN 1 ELSE 0 END) AS TotalCases FROM MentalHealthParity;",
+    "reference": "SELECT COUNT(*) FROM MentalHealthParity WHERE Province IN ('QC', 'ON');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(rate) FROM co2_emission_rate WHERE country IN ('Mexico', 'Argentina');",
+    "reference": "SELECT AVG(rate) FROM co2_emission_rate WHERE country IN ('Mexico', 'Argentina') GROUP BY country;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT site_name FROM canadian_sites WHERE country = 'Canada' ORDER BY safety_score ASC LIMIT 2;",
+    "reference": "SELECT site_name, safety_score, NTILE(4) OVER (PARTITION BY country ORDER BY safety_score) as quartile FROM canadian_sites WHERE country = 'Canada' AND safety_score = (SELECT MIN(safety_score) FROM canadian_sites WHERE country = 'Canada' AND safety_score != (SELECT MIN(safety_score) FROM canadian_sites WHERE country = 'Canada'));",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT country, SUM(quantity) as total_production FROM production WHERE crop = 'wheat' GROUP BY country ORDER BY total_production DESC LIMIT 3;",
+    "reference": "SELECT country, SUM(quantity) as total_production FROM production WHERE crop = 'wheat' GROUP BY country ORDER BY total_production DESC LIMIT 3;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(o.dissolved_oxygen) FROM oceanic_farms o JOIN country_oceans c ON o.country = c.country WHERE c.ocean = 'Indian Ocean';",
+    "reference": "SELECT SUM(dissolved_oxygen) FROM oceanic_farms OF JOIN country_oceans CO ON OF.country = CO.country WHERE CO.ocean = 'Indian Ocean';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT Standard, Description, Year FROM DesignStandards WHERE Standard IN ('AASHTO', 'ASCE');",
+    "reference": "SELECT Standard, Description FROM DesignStandards WHERE Year IN (2010, 2015);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(impact) FROM social_tech WHERE technology = 'Machine Learning';",
+    "reference": "SELECT technology, AVG(impact) as avg_impact FROM social_tech WHERE description LIKE '%Machine Learning%' GROUP BY technology;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) AS customer_count, SUM(data_usage) / 1024 / 1024 AS total_data_usage_gb FROM customers WHERE join_date >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH);",
+    "reference": "SELECT COUNT(*) as new_customers, SUM(data_usage)/1024/1024/1024 as total_data_usage_gb FROM customers WHERE join_date >= DATEADD(month, -1, GETDATE());",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(AmountDonated) FROM Donors WHERE Country = 'USA' AND YEAR(DonationDate) = 2021;",
+    "reference": "SELECT SUM(AmountDonated) FROM Donors WHERE Country = 'USA' AND YEAR(DonationDate) = 2021;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "CREATE TABLE ethical_ai_research (id INT PRIMARY KEY, title VARCHAR(255), abstract TEXT, author_name VARCHAR(255), author_affiliation VARCHAR(255), publication_date DATETIME);",
+    "reference": "CREATE TABLE ethical_ai_research (id INT PRIMARY KEY, title VARCHAR(255), abstract TEXT, author_name VARCHAR(255), author_affiliation VARCHAR(255), publication_date DATETIME);",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(budget) FROM climate_adaptation WHERE location = 'South America';",
+    "reference": "SELECT SUM(budget) FROM climate_adaptation WHERE location = 'South America';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(area_size) FROM marine_protected_areas WHERE region = 'Indian';",
+    "reference": "SELECT MAX(area_size) FROM marine_protected_areas WHERE region = 'Indian';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT l.language_name, SUM(r.num_hours) as total_hours FROM language l JOIN resources r ON l.language_id = r.language_id GROUP BY l.language_name;",
+    "reference": "SELECT language_name, SUM(num_hours) FROM resources INNER JOIN language ON resources.language_id = language.language_id GROUP BY language_name;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MONTH(Claim_Date) AS Month, COUNT(*) AS Claim_Count FROM Claims WHERE YEAR(Claim_Date) = 2022 GROUP BY Month;",
+    "reference": "SELECT EXTRACT(MONTH FROM Claim_Date) AS Month, COUNT(*) FROM Claims WHERE EXTRACT(YEAR FROM Claim_Date) = 2022 GROUP BY Month;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT DISTINCT organization FROM marine_conservation_funding WHERE funding_source = 'Grants' AND date LIKE '%2022%';",
+    "reference": "SELECT DISTINCT organization FROM marine_conservation_funding WHERE location = 'Mediterranean Sea' AND date BETWEEN '2022-01-01' AND '2022-12-31';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM hotels WHERE city = 'Tokyo' AND ai_chatbot = TRUE;",
+    "reference": "SELECT city, COUNT(*) as num_hotels FROM hotels WHERE city = 'Tokyo' AND ai_chatbot = TRUE GROUP BY city;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT Species, AVG(WaterTemp) FROM FarmTemperature WHERE Region = 'Americas' GROUP BY Species;",
+    "reference": "SELECT Species, AVG(WaterTemp) as AvgWaterTemp FROM FarmTemperature WHERE Region = 'Americas' GROUP BY Species;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM wastewater_treatment_plants WHERE country = 'Canada';",
+    "reference": "SELECT COUNT(*) FROM wastewater_treatment_plants WHERE country = 'Canada';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(Age) FROM Patients WHERE Disease = 'Malaria' AND Country = 'Brazil';",
+    "reference": "SELECT MIN(Age) FROM Patients WHERE Disease = 'Malaria' AND Country = 'Brazil';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT location FROM water_conservation GROUP BY location ORDER BY SUM(water_savings) DESC LIMIT 1;",
+    "reference": "SELECT location, MAX(water_savings) FROM water_conservation GROUP BY location;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM marine_life WHERE region = 'Arctic';",
+    "reference": "SELECT COUNT(*) FROM marine_life WHERE region = 'Arctic';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM africa_events WHERE event_type = 'Sustainable Fashion' AND event_year = 2022;",
+    "reference": "SELECT COUNT(*) FROM africa_events WHERE event_type = 'Sustainable Fashion' AND event_year = 2022;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "UPDATE Players SET Gender = 'Other' WHERE PlayerID IN (1, 2);",
+    "reference": "UPDATE Players SET Gender = 'Non-binary' WHERE PlayerID IN (1, 3);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT year, element, SUM(quantity) as total_quantity FROM production WHERE year BETWEEN 2019 AND 2021 GROUP BY year, element;",
+    "reference": "SELECT year, element, SUM(quantity) FROM production GROUP BY year, element;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT T.customer_id, T.region, AVG(T.amount) as avg_amount FROM Transactions AS T GROUP BY T.customer_id, T.region;",
+    "reference": "SELECT customer_id, region, AVG(amount) as avg_amount FROM Transactions GROUP BY customer_id, region;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT Region, CAST(SUM(CASE WHEN CompletionStatus = 'Completed' THEN 1 ELSE 0 END) AS DECIMAL(5,2)) * 100 / COUNT(*) FROM EconomicDiversification GROUP BY Region;",
+    "reference": "SELECT Region, COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (PARTITION BY NULL) AS Percentage FROM EconomicDiversification WHERE CompletionStatus = 'Completed' GROUP BY Region;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT * FROM DefenseContracts WHERE country = 'China' AND year = 2022;",
+    "reference": "SELECT contract FROM DefenseContracts WHERE year = 2022 AND country = 'China';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT a.name, SUM(d.aid_amount) as total_aid FROM Aid_Agency a JOIN Aid_Distribution d ON a.id = d.aid_agency_id GROUP BY a.name;",
+    "reference": "SELECT a.name as agency_name, SUM(ad.aid_amount) as total_aid FROM Aid_Agency a JOIN Aid_Distribution ad ON a.id = ad.aid_agency_id GROUP BY a.name;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM vessels WHERE region IN ('Atlantic', 'Arctic');",
+    "reference": "SELECT COUNT(*) FROM vessels WHERE region IN ('Atlantic', 'Arctic')",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(age) FROM young_forest;",
+    "reference": "SELECT AVG(age) FROM young_forest;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(fans) FROM games WHERE division = 'South';",
+    "reference": "SELECT SUM(fans) FROM games WHERE division = 'South';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(Metric_Value) FROM Threat_Intel WHERE LOCATION = 'Africa';",
+    "reference": "SELECT MAX(Metric_Value) FROM Threat_Intel WHERE Location LIKE '%Africa%';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT garments.*, suppliers.country FROM garments LEFT JOIN suppliers ON garments.country = suppliers.country;",
+    "reference": "CREATE VIEW garments AS",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM smart_city_projects WHERE country = 'Canada' AND completion_year < 2015;",
+    "reference": "DELETE FROM smart_city_projects WHERE country = 'Canada' AND completion_year < 2015;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "INSERT INTO habitats (id, habitat_type) SELECT id, 'Mountains' FROM habitats WHERE habitat_type IS NULL; INSERT INTO animals (id, animal_name, habitat_id) SELECT id, 'Puma', id FROM habitats WHERE habitat_type = 'Mountains';",
+    "reference": "INSERT INTO habitats (id, habitat_type) VALUES (4, 'Mountains') ON CONFLICT (id) DO NOTHING; INSERT INTO animals (id, animal_name, habitat_id) VALUES (5, 'Puma', 4) ON CONFLICT (id) DO UPDATE SET animal_name = EXCLUDED.animal_name;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(quantity) FROM Sizes WHERE size IN ('XL', 'XXL');",
+    "reference": "SELECT size, SUM(quantity) FROM Sizes WHERE size IN ('XL', 'XXL') GROUP BY size;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT TotalCapacity, (UsedCapacity * 100 / TotalCapacity) AS PercentageUsed FROM LandfillCapacity WHERE Country = 'United States';",
+    "reference": "SELECT Country, UsedCapacity * 100.0 / TotalCapacity AS PercentageUsed FROM LandfillCapacity WHERE Country = 'United States';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT Region, COUNT(*) FROM FarmRegion WHERE RegionID IN (SELECT RegionID FROM FarmRegion GROUP BY RegionID HAVING COUNT(*) = 1) GROUP BY Region;",
+    "reference": "SELECT f.Region, COUNT(f.FarmID) FROM OrganicFarm f INNER JOIN FarmRegion r ON f.FarmID = r.FarmID GROUP BY f.Region;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(depth) FROM marine_species_depths WHERE basin = 'Atlantic';",
+    "reference": "SELECT MAX(depth) as max_depth  FROM marine_species_depths  WHERE basin = 'Atlantic';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT student_id, SUM(learning_hours) as total_hours FROM lifetime_learning GROUP BY student_id;",
+    "reference": "SELECT student_id, SUM(learning_hours) as total_learning_hours FROM lifetime_learning GROUP BY student_id;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM virtual_tours WHERE location = 'Rio de Janeiro' AND has_virtual_tour = TRUE;",
+    "reference": "SELECT COUNT(*) FROM virtual_tours WHERE location = 'Rio de Janeiro' AND has_virtual_tour = true;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT a.athlete_name, t.team_name, MIN(a.score) as min_score FROM athlete_wellbeing a JOIN team t ON a.team_id = t.team_id GROUP BY a.athlete_name, t.team_name;",
+    "reference": "SELECT team_id, MIN(score) as lowest_score FROM athlete_wellbeing GROUP BY team_id;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM Mineral_Extractions_3 WHERE country = 'Africa' AND quantity < 40;",
+    "reference": "DELETE FROM Mineral_Extractions_3 WHERE quantity < 40 AND region = 'Africa';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT * FROM CommunityHealthWorkers WHERE State = 'Florida';",
+    "reference": "SELECT Name FROM CommunityHealthWorkers WHERE State = 'Florida';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "INSERT INTO clients (name) SELECT DISTINCT c.name FROM clients c JOIN investments i ON c.id = i.client_id WHERE i.fund_type = 'Socially Responsible';",
+    "reference": "INSERT INTO clients (id, name) VALUES (3, 'Alice Johnson'), (4, 'Bob Brown'); INSERT INTO investments (id, client_id, fund_type, amount) VALUES (1, 3, 'Socially Responsible', 5000), (2, 4, 'Socially Responsible', 6000);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM users WHERE country = 'Russia' AND opt_in_targeted_ads = TRUE;",
+    "reference": "SELECT COUNT(*) AS num_users",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM menu_items_all_restaurants WHERE restaurant_id IS NULL;",
+    "reference": "SELECT name FROM menu_items_all_restaurants GROUP BY name HAVING COUNT(restaurant_id) = 0;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(claim_amount) FROM claims WHERE policyholder_state = 'New York';",
+    "reference": "SELECT AVG(claim_amount) FROM claims WHERE policyholder_state = 'New York';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(power_consumption) FROM machines WHERE category = 'tooling' AND plant = 'plant2';",
+    "reference": "SELECT MAX(power_consumption) FROM machines WHERE plant = 'plant2' AND category = 'tooling';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT DonorName FROM Donors WHERE DonorType = 'Individual' ORDER BY SUM(Amount) DESC LIMIT 3;",
+    "reference": "SELECT DonorName FROM Donors WHERE DonorType = 'Individual' ORDER BY Amount DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT c.name, COUNT(cp.id) as project_count FROM countries c JOIN climate_change_projects cp ON c.id = cp.country_id GROUP BY c.name ORDER BY project_count DESC LIMIT 2;",
+    "reference": "SELECT country_id, name, RANK() OVER (PARTITION BY name ORDER BY COUNT(*) DESC) as rank FROM climate_change_projects GROUP BY country_id, name HAVING rank <= 2;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(co2_emission) FROM flights WHERE country = 'United States' AND flight_year = 2021 AND type = 'Domestic';",
+    "reference": "SELECT SUM(co2_emission) FROM flights WHERE type = 'Domestic' AND country = 'United States' AND flight_year = 2021;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(budget) FROM engineering_projects WHERE region = 'Asia';",
+    "reference": "SELECT SUM(budget) FROM bioprocess.engineering_projects WHERE region = 'Asia';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT N.NonprofitName FROM Nonprofits N JOIN Grants G ON N.NonprofitID = G.NonprofitID WHERE MONTH(G.GrantDate) BETWEEN 1 AND 3 AND YEAR(G.GrantDate) = 2022 GROUP BY N.NonprofitID HAVING SUM(CASE WHEN E.ExpenseType = 'Capacity Building' THEN E.ExpenseAmount ELSE 0 END) < AVG(E.ExpenseAmount) ORDER BY N.NonprofitName;",
+    "reference": "SELECT g.NonprofitID, n.NonprofitName FROM Grants g INNER JOIN Expenses e ON g.NonprofitID = e.NonprofitID INNER JOIN ( SELECT AVG(ExpenseAmount) as AvgExpenseAmount FROM Expenses WHERE ExpenseType = 'Capacity Building' AND ExpenseDate BETWEEN '2022-01-01' AND '2022-03-31' ) t ON 1=1 INNER JOIN Nonprofits n ON g.NonprofitID = n.NonprofitID WHERE g.GrantDate BETWEEN '2022-01-01' AND '2022-03-31' AND e.ExpenseAmount < t.AvgExpenseAmount;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MONTH(inspection_date) AS month, COUNT(*) AS inspections FROM inspections WHERE YEAR(inspection_date) = YEAR(CURRENT_DATE - INTERVAL 1 YEAR) GROUP BY month;",
+    "reference": "SELECT MONTH(inspection_date) as month, COUNT(*) as num_inspections FROM inspections WHERE inspection_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR) GROUP BY month;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT m.item_name, SUM(m.price) as total_revenue FROM Menu m JOIN Restaurants r ON m.restaurant_id = r.restaurant_id GROUP BY m.item_name ORDER BY total_revenue DESC LIMIT 3;",
+    "reference": "SELECT item_name, SUM(price) as total_revenue FROM Menu GROUP BY item_name ORDER BY total_revenue DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT o.region, SUM(CASE WHEN f.source = 'government' THEN f.amount ELSE 0 END) / SUM(f.amount) * 100 AS government_funding_percentage FROM funding f JOIN organizations o ON f.organization_id = o.organization_id GROUP BY o.region;",
+    "reference": "SELECT o.region, 100.0 * AVG(CASE WHEN f.source = 'Government' THEN f.amount ELSE 0 END) / SUM(f.amount) as gov_funding_percentage FROM funding f JOIN organizations o ON f.organization_id = o.organization_id GROUP BY o.region;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(s.price * t.quantity) as total_revenue FROM subscriptions s JOIN plans p ON s.plan_type = p.plan_type WHERE s.region = 'Southeastern' AND p.plan_type = 'unlimited' AND t.transaction_date BETWEEN '2022-07-01' AND '2022-07-31';",
+    "reference": "SELECT SUM(plans.price) FROM subscribers INNER JOIN transactions ON subscribers.id = transactions.subscriber_id INNER JOIN plans ON subscribers.plan_type = plans.plan_type WHERE subscribers.region = 'Southeastern' AND subscribers.plan_type = 'unlimited' AND MONTH(transactions.transaction_date) = 7 AND YEAR(transactions.transaction_date) = 2022;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM intelligence_operatives ORDER BY number_of_operations DESC LIMIT 1;",
+    "reference": "SELECT name FROM intelligence_operatives ORDER BY number_of_operations DESC LIMIT 1;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM memberships WHERE member_type IN ('Gold', 'Silver');",
+    "reference": "SELECT COUNT(*) as num_users FROM memberships WHERE member_type IN ('Gold', 'Silver');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM Emission_Statistics WHERE CO2_Emissions > (SELECT AVG(CO2_Emissions) FROM Emission_Statistics WHERE YEAR = (SELECT MAX(YEAR) FROM Emission_Statistics));",
+    "reference": "DELETE FROM Emission_Statistics WHERE CO2_Emissions > (SELECT AVG(CO2_Emissions) FROM Emission_Statistics) AND Year = (SELECT MAX(Year) FROM Emission_Statistics);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT c.CityName, SUM(re.InstalledCapacity) as TotalInstalledCapacity FROM Cities c JOIN RenewableEnergyProjects re ON c.CityID = re.CityID GROUP BY c.CityName;",
+    "reference": "SELECT Cities.CityName, SUM(RenewableEnergyProjects.InstalledCapacity) FROM Cities INNER JOIN RenewableEnergyProjects ON Cities.CityID = RenewableEnergyProjects.CityID GROUP BY Cities.CityName;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(CaseCount) FROM Zika_Cases WHERE State = 'Florida' AND ReportDate BETWEEN '2018-01-01' AND '2018-12-31';",
+    "reference": "SELECT SUM(CaseCount) FROM Zika_Cases WHERE YEAR(ReportDate) = 2018 AND State = 'Florida';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(revenue) FROM music_sales WHERE genre = 'Pop';",
+    "reference": "SELECT SUM(revenue) FROM music_sales WHERE genre = 'Pop';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT location, EXTRACT(MONTH FROM date) AS month, AVG(temperature) as avg_temp FROM Weather GROUP BY location, month;",
+    "reference": "SELECT location, EXTRACT(MONTH FROM date) Month, AVG(temperature) Avg_Temperature FROM Weather GROUP BY location, EXTRACT(MONTH FROM date);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "CREATE TABLE vessel_movement (vessel_id INT, timestamp TIMESTAMP, location VARCHAR(255));",
+    "reference": "CREATE TABLE vessel_movement (vessel_id INT, timestamp TIMESTAMP, location VARCHAR(255));",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM VehicleSales WHERE vehicle_type = 'Electric' AND sale_date >= '2018-01-01';",
+    "reference": "SELECT SUM(units_sold) FROM VehicleSales WHERE vehicle_type = 'Electric' AND sale_date >= '2018-01-01';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT material FROM fair_trade_suppliers WHERE id IN (SELECT id FROM fair_trade_suppliers GROUP BY material ORDER BY COUNT(*) DESC LIMIT 2);",
+    "reference": "SELECT material, SUM(quantity) as total_quantity FROM fair_trade_suppliers WHERE name IN ('Fair Trade Farms', 'Green Earth') GROUP BY material ORDER BY total_quantity DESC LIMIT 2;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT country FROM viscose GROUP BY country ORDER BY SUM(quantity) DESC LIMIT 1;",
+    "reference": "SELECT country, SUM(quantity) as total_quantity FROM viscose GROUP BY country ORDER BY total_quantity DESC LIMIT 1;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT cage_number, SUM(fish_count) as total_fish FROM fish_cages WHERE farm_id = 3 GROUP BY cage_number;",
+    "reference": "SELECT cage_number, fish_count FROM fish_cages WHERE farm_id = (SELECT id FROM salmon_farms WHERE name = 'Farm C' AND country = 'Chile' LIMIT 1);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT v.name FROM Volunteer v JOIN Program p ON v.program_id = p.id WHERE p.name = 'Specific Program Name';",
+    "reference": "SELECT Volunteer.name FROM Volunteer WHERE Volunteer.program_id = [program_id];",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT country, continent, COUNT(*) as num_operations FROM peacekeeping_operations_2 WHERE continent = 'Africa' GROUP BY country;",
+    "reference": "SELECT country, COUNT(*) as total_operations FROM peacekeeping_operations_2 WHERE continent = 'Africa' GROUP BY country;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM MenuItems WHERE has_meat = TRUE;",
+    "reference": "SELECT COUNT(*) as num_meat_items FROM MenuItems WHERE has_meat = TRUE;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "INSERT INTO Brands (BrandID, BrandName, Country, IsVegan, IsCrueltyFree) VALUES (4, 'India Beauty', 'India', true, true);",
+    "reference": "INSERT INTO Brands (BrandID, BrandName, Country, IsVegan, IsCrueltyFree) VALUES (4, 'Kama Ayurveda', 'India', true, true);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT \n    CASE WHEN MONTH(donation_date) BETWEEN 7 AND 9 THEN 'Q3' ELSE 'Q4' END AS quarter,\n    SUM(donation_amount) AS total_donations,\n    AVG(donation_amount) AS avg_donation_amount\nFROM \n    donations\nWHERE \n    YEAR(donation_date) = 2020\nGROUP BY \n    quarter;",
+    "reference": "SELECT QUARTER(donation_date) AS quarter, COUNT(*) AS num_donations, AVG(donation_amount) AS avg_donation_amount FROM donations WHERE YEAR(donation_date) = 2020 AND QUARTER(donation_date) IN (3, 4) GROUP BY quarter;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT equipment_name, equipment_type FROM military_equipment WHERE equipment_status = 'Active';",
+    "reference": "SELECT equipment_name, equipment_type FROM military_equipment WHERE equipment_status = 'Active';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT f.name, r.rate FROM factories f JOIN recycling_rates r ON f.id = r.factory_id WHERE f.waste_generation > 1000;",
+    "reference": "SELECT r.rate FROM recycling_rates r JOIN factories f ON r.factory_id = f.id WHERE f.waste_generation > 1000;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT country, SUM(investment_amount) as total_investment FROM finance GROUP BY country;",
+    "reference": "SELECT country, SUM(investment_amount) FROM finance GROUP BY country;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT CAST(COUNT(DISTINCT T1.UserID) AS REAL) * 100 / COUNT(T2.UserID) FROM JazzStreamUsers AS T1 INNER JOIN TotalStreamUsers AS T2 ON T1.UserID = T2.UserID;",
+    "reference": "SELECT 100.0 * COUNT(DISTINCT JazzStreamUsers.UserID) / COUNT(DISTINCT TotalStreamUsers.UserID) FROM JazzStreamUsers, TotalStreamUsers;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM employee_records WHERE leaving_date < '2019-01-01';",
+    "reference": "DELETE FROM employee_records WHERE leaving_date < '2019-01-01';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM accessible_tech WHERE product_release_year IN (2019, 2020) AND company_region IN ('North America', 'Europe');",
+    "reference": "SELECT COUNT(*) FROM accessible_tech WHERE product_release_year BETWEEN 2019 AND 2020 AND company_region IN ('North America', 'Europe');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT sd.district_name, COUNT(s.student_id) as total_students FROM school_districts sd JOIN students s ON sd.district_id = s.district_id GROUP BY sd.district_name ORDER BY total_students DESC;",
+    "reference": "SELECT sd.district_name, COUNT(s.student_id) as num_students FROM students s JOIN school_districts sd ON s.district_id = sd.district_id GROUP BY sd.district_name ORDER BY num_students DESC;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT visit_month, COUNT(*) FROM australia_tourists WHERE visit_year = 2022 GROUP BY visit_month;",
+    "reference": "SELECT visit_month, SUM(num_tourists) as total_tourists FROM australia_tourists WHERE visit_year = 2022 GROUP BY visit_month;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT DISTINCT T1.source_name FROM threat_intelligence_sources AS T1 INNER JOIN threat_intelligence_data AS T2 ON T1.source_id = T2.source_id WHERE T2.threat_type = 'malware' AND T2.last_updated >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR);",
+    "reference": "SELECT DISTINCT source_name FROM threat_intelligence_sources WHERE threat_type = 'Malware' AND last_updated >= NOW() - INTERVAL '1 year';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(completed) FROM community_development WHERE location = 'Africa' AND YEAR >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR);",
+    "reference": "SELECT MIN(year) - 5, MIN(completed) FROM community_development WHERE location LIKE '%Africa%' AND completed = TRUE AND year > (SELECT MAX(year) FROM community_development WHERE location LIKE '%Africa%' AND completed = TRUE AND year < (SELECT MAX(year) FROM community_development WHERE location LIKE '%Africa%') - 5);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(CASE WHEN T1.therapy_received THEN 1 ELSE 0 END) * 100 / COUNT(*) AS percentage FROM clinic_1 AS T1 INNER JOIN clinic_2 AS T2 ON T1.patient_id = T2.patient_id;",
+    "reference": "SELECT clinic, COUNT(*) * 100.0 / total_patients AS therapy_percentage FROM (SELECT 'clinic_1' AS clinic, therapy_received FROM clinic_1 UNION ALL SELECT 'clinic_2' AS clinic, therapy_received FROM clinic_2) AS all_clinics CROSS JOIN (SELECT COUNT(*) AS total_patients FROM (SELECT patient_id FROM clinic_1 UNION SELECT patient_id FROM clinic_2)) AS totals GROUP BY clinic;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM Authors WHERE gender = 'Female' UNION SELECT COUNT(*) FROM Authors WHERE gender = 'Male';",
+    "reference": "SELECT gender, COUNT(author_id) as num_authors FROM ArticleAuthors aa JOIN Authors a ON aa.author_id = a.id GROUP BY gender;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(rating) FROM products WHERE region = 'North America' AND organic = TRUE;",
+    "reference": "SELECT AVG(rating) AS average_rating FROM products WHERE region = 'North America' AND organic = true;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT country, energy_type, SUM(project_count) as total_projects FROM energy_storage WHERE country IN ('India', 'Japan') GROUP BY country, energy_type;",
+    "reference": "SELECT country, energy_type, SUM(project_count) FROM energy_storage WHERE country IN ('India', 'Japan') GROUP BY country, energy_type;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT CAST(SUM(CASE WHEN f.gender = 'Female' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM faculty f WHERE f.tenured = TRUE;",
+    "reference": "SELECT (COUNT(*) * 100.0 / (SELECT COUNT(*) FROM faculty WHERE tenured = true)) AS percentage FROM faculty WHERE gender = 'Female' AND tenured = true;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(price) FROM products WHERE is_vegan = FALSE AND product_type = 'Makeup';",
+    "reference": "SELECT MIN(price) FROM products WHERE product_type = 'Makeup' AND is_vegan = false;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "INSERT INTO WorkoutSessions (MemberId, WorkoutTypeId, Duration, SessionDate) VALUES (1, 3, 60, '2023-04-15 10:00:00'), (2, 2, 90, '2023-04-15 11:00:00');",
+    "reference": "INSERT INTO WorkoutSessions (Id, MemberId, WorkoutTypeId, Duration, SessionDate) VALUES (101, 10, 5, 60, '2022-01-10'), (102, 12, 7, 45, '2022-01-12');",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(total_assets) FROM shariah_banks WHERE bank_name IN ('ABC Bank', 'XYZ Finance');",
+    "reference": "SELECT SUM(total_assets) FROM shariah_banks WHERE location = 'USA';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT release_year, SUM(viewership) as total_viewership FROM tv_shows GROUP BY release_year ORDER BY total_viewership DESC LIMIT 1;",
+    "reference": "SELECT release_year, viewership FROM tv_shows ORDER BY viewership DESC LIMIT 1;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(funding_amount) FROM community_support WHERE project_type = 'conservation' AND YEAR = 2020;",
+    "reference": "SELECT SUM(funding_amount) FROM community_support WHERE project_type = 'conservation' AND year = 2020;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(age) FROM patients WHERE lgbtq_identification = TRUE AND therapy = TRUE;",
+    "reference": "SELECT AVG(age) FROM patients WHERE therapy = TRUE AND lgbtq_identification = TRUE;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(CO2_emissions * reduction_percentage) AS total_reduction FROM emissions WHERE country IN ('Thailand', 'Indonesia', 'Vietnam', 'Malaysia') AND activity_type = 'Sustainable transportation';",
+    "reference": "SELECT SUM(CO2_emissions * reduction_percentage) FROM emissions WHERE country LIKE 'Southeast%';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT s.genre, s.total_time FROM stream_summary s JOIN country_summary c ON s.country_code = c.country_code WHERE c.country_name = 'United States' ORDER BY s.total_time DESC LIMIT 3;",
+    "reference": " SELECT genre, total_time FROM (   SELECT genre, total_time,          ROW_NUMBER() OVER (ORDER BY total_time DESC) as rank   FROM stream_summary ) subquery WHERE rank <= 3; ",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT size, COUNT(*) as order_count FROM orders GROUP BY size ORDER BY order_count DESC LIMIT 5;",
+    "reference": "SELECT size, COUNT(*) as popularity FROM orders GROUP BY size ORDER BY popularity DESC LIMIT 5;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(expression_level) FROM GeneticData WHERE gene_name = 'XYZ';",
+    "reference": "SELECT MIN(expression_level) FROM GeneticData WHERE gene_name = 'XYZ';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT region, COUNT(*) FROM factories WHERE circular_economy = TRUE GROUP BY region;",
+    "reference": "SELECT region, SUM(num_workers) as total_workers FROM factories WHERE circular_economy = true GROUP BY region;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(Salary) FROM Employees WHERE Department = 'HR' AND Gender = 'Non-binary';",
+    "reference": "SELECT AVG(Salary) FROM Employees WHERE Gender = 'Non-binary' AND Department = 'HR';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(Age) FROM Players WHERE Region = 'Africa';",
+    "reference": "SELECT AVG(Age) FROM Players WHERE Region = 'Africa';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) AS total_incidents, category FROM cybersecurity_incidents WHERE region = 'Europe' AND incident_date >= NOW() - INTERVAL 5 YEAR GROUP BY category;",
+    "reference": "SELECT COUNT(*), category FROM cybersecurity_incidents WHERE region = 'Europe' AND incident_date >= DATE_SUB(CURDATE(), INTERVAL 5 YEAR) GROUP BY category;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT strain_type, SUM(CASE WHEN state = 'California' THEN production_quantity ELSE 0 END) AS california_production, SUM(CASE WHEN state = 'Colorado' THEN production_quantity ELSE 0 END) AS colorado_production FROM production WHERE strain_type IN ('indica', 'sativa') GROUP BY strain_type;",
+    "reference": "SELECT strain_type, state, production_quantity FROM production WHERE state IN ('California', 'Colorado') ORDER BY state, strain_type;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT sc.size_category, COUNT(ph.customer_id) as total_customers FROM Size_Categories sc JOIN Purchase_History ph ON sc.size_id = ph.size_id WHERE ph.purchase_date >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH) GROUP BY sc.size_category;",
+    "reference": "SELECT size_category, COUNT(*) FROM Size_Categories JOIN Purchase_History ON Size_Categories.size_id = Purchase_History.size_id WHERE purchase_date BETWEEN DATE_SUB(CURRENT_DATE, INTERVAL 3 MONTH) AND CURRENT_DATE GROUP BY size_category;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT d.name, SUM(s.revenue) as total_revenue FROM sales.drugs d JOIN sales.sales_data s ON d.id = s.drug_id WHERE YEAR(s.year) = 2020 GROUP BY d.name ORDER BY total_revenue DESC LIMIT 3;",
+    "reference": "SELECT d.name, SUM(sd.revenue) FROM sales.sales_data sd JOIN sales.drugs d ON sd.drug_id = d.id WHERE sd.year = 2020 GROUP BY d.name ORDER BY SUM(sd.revenue) DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT year, COUNT(*) FROM cases WHERE restorative_justice = TRUE GROUP BY year;",
+    "reference": "SELECT year, COUNT(*) FROM cases WHERE restorative_justice = TRUE GROUP BY year;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT site_id, depth FROM MarineLifeResearch ORDER BY depth DESC LIMIT 3;",
+    "reference": "SELECT site_id, depth FROM OceanExplorer.MarineLifeResearch ORDER BY depth DESC LIMIT 3;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MAX(temperature) FROM ocean_temperatures WHERE ocean = 'Arctic Ocean';",
+    "reference": "SELECT MAX(temperature) FROM ocean_temperatures WHERE ocean = 'Arctic Ocean';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT ProvinceName, ClinicName, Capacity, Utilization, CAST(Capacity AS DECIMAL(10, 2)) * 100 / Utilization AS UtilizationRate FROM CapacityUtilization ORDER BY ProvinceName, ClinicName;",
+    "reference": "SELECT ProvinceName, ClinicName, Utilization, PERCENT_RANK() OVER (PARTITION BY ProvinceName ORDER BY Utilization DESC) AS PercentRank FROM CapacityUtilization",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT province, improvement FROM energy_efficiency_province ORDER BY improvement DESC;",
+    "reference": "SELECT province, improvement, ROW_NUMBER() OVER (ORDER BY improvement DESC) as rank FROM energy_efficiency_province;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(quantity) FROM fish_harvest WHERE farm_id IN (SELECT id FROM fish_farms WHERE country = 'Africa') AND date >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH);",
+    "reference": "SELECT SUM(quantity) as total_harvested FROM fish_harvest WHERE date BETWEEN '2022-04-01' AND '2022-06-30' AND farm_id IN (SELECT id FROM fish_farms WHERE country IN ('Africa', 'Egypt', 'Tunisia', 'Morocco'));",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT COUNT(*) FROM transportation_projects WHERE region = 'Southwest' AND completion_date >= NOW() - INTERVAL 5 YEAR;",
+    "reference": "SELECT COUNT(*) FROM transportation_projects WHERE region = 'Southwest' AND completion_date >= DATE_SUB(CURRENT_DATE, INTERVAL 5 YEAR);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM cultural_sites WHERE site_id = 4;",
+    "reference": "SELECT name FROM cultural_sites WHERE site_id = 4;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT s.name AS Supplier_Name, p.name AS Product_Name, s.location AS Location, p.id AS Product_ID, s.sustainable_practices AS Sustainable_Practices, s.id AS Supplier_ID, s.location AS Location FROM suppliers s JOIN products p ON s.id = p.supplier_id WHERE s.location = 'India' AND s.sustainable_practices = TRUE;",
+    "reference": "SELECT s.name AS supplier_name, p.name AS product_name, sales.quantity FROM sales JOIN products ON sales.product_id = products.id JOIN suppliers ON products.supplier_id = suppliers.id WHERE suppliers.location = 'India' AND suppliers.sustainable_practices = TRUE;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT hotel_name, AVG(energy_consumption) as average_energy FROM hotels WHERE hotel_id = 1 GROUP BY hotel_name;",
+    "reference": "SELECT month, energy_consumption, ROW_NUMBER() OVER (ORDER BY month) as rank FROM hotels WHERE hotel_name = 'Hotel A' ORDER BY month;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT O.OrgName, AVG(OD.DonationAmount) as AvgDonation FROM Organizations O JOIN OrganizationDonations OD ON O.OrgID = OD.OrgID WHERE OD.DonationYear = 2019 GROUP BY O.OrgName;",
+    "reference": "SELECT o.OrgName, AVG(od.DonationAmount) FROM OrganizationDonations od INNER JOIN Organizations o ON od.OrgID = o.OrgID WHERE od.DonationYear = 2019 GROUP BY o.OrgName;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "UPDATE employees SET salary = 70000 WHERE department = 'engineering' AND id IN (SELECT id FROM departments WHERE name = 'engineering');",
+    "reference": "WITH cte AS (UPDATE departments SET salary = 70000.0 WHERE name = 'engineering' AND manager IS NOT NULL RETURNING manager) UPDATE employees SET salary = (SELECT salary FROM cte) WHERE name = (SELECT manager FROM cte);",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT MIN(price) FROM products WHERE is_natural = TRUE AND country = 'Germany';",
+    "reference": "SELECT MIN(price) FROM products WHERE is_natural = TRUE AND country = 'Germany';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "UPDATE Donations SET Amount = 50 WHERE DonationID = 1;",
+    "reference": "UPDATE Donations SET Amount = 600.00 WHERE DonationID = 301;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM Products WHERE IsSafe = false;",
+    "reference": "DELETE FROM Products WHERE IsSafe = false;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT category, SUM(quantity * price) as total_revenue FROM sales GROUP BY category;",
+    "reference": "SELECT category, SUM(quantity * price) as total_revenue FROM sales JOIN garments ON sales.product_id = garments.id GROUP BY category;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT AVG(energy_efficiency_kwh_m2_year), COUNT(*) FROM buildings WHERE country = 'UK' AND floor_area_m2 > 1000 AND energy_efficiency_rating = 'A';",
+    "reference": "SELECT AVG(energy_efficiency_kwh_m2_year) AS avg_efficiency, COUNT(*) FILTER (WHERE energy_efficiency_rating = 'A') AS num_buildings_rating_A FROM buildings WHERE country = 'UK' AND floor_area_m2 > 1000;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM cases WHERE case_type = 'Probate';",
+    "reference": "DELETE FROM cases WHERE case_type = 'Probate';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT name FROM coal_mines WHERE location = 'Australia' AND production_rate > 7500;",
+    "reference": "SELECT name FROM coal_mines WHERE production_rate > 7500 AND location LIKE '%Australia%';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT FishSpecies FROM Fish WHERE FishSpecies NOT IN (SELECT DISTINCT FishSpecies FROM Farm WHERE Location = 'Canada');",
+    "reference": "SELECT Fish.FishSpecies FROM Fish LEFT JOIN Farm ON Fish.FishSpecies = Farm.FishSpecies WHERE Farm.Location IS NULL;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(amount) FROM humanitarian_assistance WHERE country = 'Canada' AND year BETWEEN 2010 AND 2015;",
+    "reference": "SELECT SUM(amount) FROM humanitarian_assistance WHERE country = 'Canada' AND year BETWEEN 2010 AND 2015;",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT id, category, cost FROM InfrastructureProjects WHERE category = 'Roads';",
+    "reference": "SELECT * FROM InfrastructureProjects WHERE category = 'Roads';",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "DELETE FROM drug_approval WHERE drug_code = 'DR001';",
+    "reference": "DELETE FROM drug_approval WHERE drug_code = 'DR001';",
+    "exact_match": true,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT T2.treatment_name FROM condition_mapping AS T1 INNER JOIN treatment AS T2 ON T1.treatment = T2.treatment WHERE T1.condition = 'PTSD' GROUP BY T2.treatment_name ORDER BY COUNT(*) DESC LIMIT 1;",
+    "reference": "SELECT treatment, COUNT(patient_id) AS num_patients FROM treatment JOIN condition_mapping ON TRUE GROUP BY treatment ORDER BY num_patients DESC LIMIT 1;",
+    "exact_match": false,
+    "valid_sql": true
+  },
+  {
+    "prediction": "SELECT SUM(CASE WHEN country = 'Japan' THEN 1 ELSE 0 END) + SUM(CASE WHEN country = 'China' THEN 1 ELSE 0 END) AS total_ai_safety_incidents FROM safety_incidents;",
+    "reference": "SELECT COUNT(*) as num_incidents FROM safety_incidents WHERE country IN ('Japan', 'China');",
+    "exact_match": false,
+    "valid_sql": true
+  }
+]
