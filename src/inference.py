@@ -6,7 +6,8 @@ from transformers import (
     AutoTokenizer
 )
 from peft import PeftModel
-
+import json
+from pathlib import Path
 
 def load_finetuned_model(
     adapter_path,
@@ -34,3 +35,31 @@ def load_finetuned_model(
     model=PeftModel.from_pretrained(model,adapter_path)
     model.eval()
     return model, tokenizer
+
+
+
+def save_experiment(
+    run_name,
+    config,
+    metrics,
+    predictions,
+    log_history=None,
+    output_dir="./outputs/experiments"
+):
+
+    out_path=Path(output_dir)/run_name
+    out_path.mkdir(parents=True ,exist_ok=True)
+
+    with open(out_path/"config.json" , "w" ,encoding="utf-8") as f :
+        json.dump(config,f,indent=2,ensure_ascii=False)
+
+    with open(out_path/"metrics.json" , "w" ,encoding="utf-8") as f :
+        json.dump(metrics,f,indent=2,ensure_ascii=False)   
+    
+    with open(out_path/"predictions.json" , "w" ,encoding="utf-8") as f :
+        json.dump(predictions,f,indent=2,ensure_ascii=False)
+
+    if log_history is not None :
+        with open(out_path/"log_history.json" , "w" ,encoding="utf-8") as f :
+            json.dump(log_history,f,indent=2,ensure_ascii=False)
+    return out_path

@@ -113,12 +113,12 @@ def extract_training_logs(log_history):
     eval_losses=[]
 
     for entry in log_history :
-        if "step" and "loss" in entry :
-            train_steps.append(log_history["step"])
-            train_losses.append(log_history["loss"])
-        if "step" and "eval_loss" in entry :
-            eval_steps.append(log_history["step"])
-            eval_losses.append(log_history["eval_loss"])
+        if "step" in entry and "loss" in entry :
+            train_steps.append(entry["step"])
+            train_losses.append(entry["loss"])
+        if "step" in entry and "eval_loss" in entry :
+            eval_steps.append(entry["step"])
+            eval_losses.append(entry["eval_loss"])
     return{
         "train_steps" : train_steps,
         "train_losses":train_losses,
@@ -128,14 +128,13 @@ def extract_training_logs(log_history):
 
 def plot_training_curves(logs):
     plt.figure(figsize=(8,5))
-    plt.plot(logs["train_steps"] , logs["train_losses"] , markers="o" , labels="Training loss")
-    plt.plot(logs["eval_steps"] , logs["eval_losses"] , markers="s" , labels="validation loss")
+    plt.plot(logs["train_steps"] , logs["train_losses"] , marker="o" , label="Training loss")
+    plt.plot(logs["eval_steps"] , logs["eval_losses"] , marker="s" , label="validation loss")
     best_idx=min(range(len(logs["eval_losses"])),key=lambda i :logs["eval_losses"][i])
     best_step=logs["eval_steps"][best_idx]
     best_loss=logs["eval_losses"][best_idx]
-    plt.axvline(x=best_loss,  color="#2ca02c",
+    plt.axvline(x=best_step,  color="#2ca02c",
             linestyle="--",
-            alpha=0.8,
             label=f"Lowest Eval Loss ({best_loss:.4f} @ Step {best_step})")
     plt.xlabel("steps")
     plt.ylabel("loss")

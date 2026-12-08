@@ -1,9 +1,8 @@
 import sqlglot
 import re
-from sqlglot.errors import ParseError
 import torch 
 from transformers import AutoTokenizer ,AutoModelForCausalLM
-from prepare_dataset import prepare_data
+from sqlglot.errors import ParseError, TokenError
 
 def normalize(sql):
     if not isinstance(sql, str) or not sql.strip():
@@ -28,24 +27,32 @@ def exact_match(prediction, reference):
     return normalized_prediction == normalized_reference 
     
 
+
 def valid_sql(prediction):
-    # TODO:
-    # Try parsing the SQL.
-    # Return True or False.
-    # Reject empty predictions.
     if not prediction or not isinstance(prediction, str):
         return False
 
-    cleaned = re.sub(r"^```(?:sql)?\s*|\s*```$", "", prediction.strip(), flags=re.IGNORECASE).strip()
+    cleaned = re.sub(
+        r"^```(?:sql)?\s*|\s*```$",
+        "",
+        prediction.strip(),
+        flags=re.IGNORECASE
+    ).strip()
+
     if not cleaned:
         return False
 
     try:
         parsed = sqlglot.parse(cleaned)
-        # Ensure at least one non-empty SQL statement was parsed
-        return len(parsed) > 0 and all(stmt is not None for stmt in parsed)
-    except ParseError:
+
+        return (
+            len(parsed) > 0
+            and all(stmt is not None for stmt in parsed)
+        )
+
+    except (ParseError, TokenError):
         return False
+
     
 def load_base_model(MODEL_ID="Qwen/Qwen2.5-Coder-1.5B-Instruct"):
     tokenizer=AutoTokenizer.from_pretrained(MODEL_ID)
@@ -60,10 +67,10 @@ def load_base_model(MODEL_ID="Qwen/Qwen2.5-Coder-1.5B-Instruct"):
     return model,tokenizer
 def generate_sql(model, tokenizer, prompt):
     tokenized_prompt=tokenizer.apply_chat_template(prompt ,add_generation_prompt=True,tokenize=False)
-    tokenized_prompt=tokenizer(tokenized_prompt,return_tensors='pt',add_special_token=False).to(model.device)
+    tokenized_prompt=tokenizer(tokenized_prompt,return_tensors='pt',add_special_tokens=False).to(model.device)
     model.eval() 
     with torch.no_grad():
-        output=model.generate(**tokenized_prompt,max_new_tokens=265 , do_sample=False)
+        output=model.generate(**tokenized_prompt,max_new_tokens=256 , do_sample=False)
     prompt_length=tokenized_prompt["input_ids"].shape[1]
     generated_sql=tokenizer.decode(output[0][prompt_length:],skip_special_tokens=True).strip()
     return generated_sql
